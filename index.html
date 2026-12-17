@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="数值分析复习" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ctext x='64' y='88' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='74' fill='white'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+  <title>数值分析期末重点复习系统 · 精讲与交互实验</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #f1f5fb;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --sidebar-w: 290px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      transition: background 0.25s, color 0.25s;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .progress-box {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #059669);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 24px;
+    }
+    .nav-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 10px 10px 4px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .status-dot.mastered { background: var(--success); }
+    .status-dot.review { background: var(--warn); }
+
+    /* Main area */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 24px 32px 80px;
+      max-width: 1180px;
+    }
+
+    /* Top sticky toolbar */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .mobile-menu-btn { display: none; }
+
+    /* Hero banner */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.96rem; max-width: 720px; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.24);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      overflow: hidden;
+      scroll-margin-top: 84px;
+    }
+    .problem-card.hidden-by-filter { display: none; }
+
+    .card-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chapter-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.16rem;
+      font-weight: 750;
+    }
+
+    .mastery-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .mastery-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mastery-btn + .mastery-btn { border-left: 1px solid var(--border); }
+    .mastery-btn.sel-none { background: var(--surface-2); color: var(--text); }
+    .mastery-btn.sel-review { background: var(--warn-soft); color: var(--warn); }
+    .mastery-btn.sel-mastered { background: var(--success-soft); color: var(--success); }
+
+    .card-body { padding: 22px 24px; }
+
+    /* Callouts */
+    .problem-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .problem-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .concept-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 13px 18px;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+    }
+    .concept-title {
+      font-weight: 750;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    .pitfall-box {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+    .pitfall-title {
+      font-weight: 750;
+      color: var(--warn);
+      margin-bottom: 3px;
+    }
+
+    .answer-banner {
+      background: var(--success-soft);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+    .answer-banner strong { color: var(--success); }
+
+    /* Solution collapsible (for quiz mode) */
+    .solution-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 10px;
+    }
+    .solution-heading {
+      font-weight: 750;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .solution-content.collapsed {
+      display: none;
+    }
+    .step-list {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .step-item {
+      position: relative;
+      padding: 10px 14px 10px 40px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      position: absolute;
+      left: 12px; top: 12px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    th, td {
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+    tr.highlight-row td {
+      background: var(--primary-soft);
+      font-weight: 700;
+    }
+
+    /* Interactive lab panels */
+    .lab-panel {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      padding: 16px 18px;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lab-title {
+      font-weight: 750;
+      font-size: 0.92rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    .lab-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .lab-controls input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+    .lab-controls select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.84rem;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric-label { font-size: 0.76rem; color: var(--text-muted); }
+    .metric-val { font-size: 1.02rem; font-weight: 750; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .metric-val.ok { color: var(--success); }
+    .metric-val.bad { color: var(--danger); }
+
+    canvas.viz-canvas {
+      width: 100%;
+      height: 290px;
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* Interactive Divided Diff Table */
+    .dd-cell { cursor: pointer; transition: background 0.15s, transform 0.1s; }
+    .dd-cell:hover { background: var(--primary-soft); }
+    .dd-cell.dd-active { background: var(--primary); color: #fff; font-weight: 700; }
+    .dd-cell.dd-parent { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+    .dd-cell.dd-diag { border: 2px solid var(--success); }
+
+    /* LU Stepper Matrix */
+    .matrix-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .mat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .mat-title { font-size: 0.8rem; font-weight: 750; color: var(--text-muted); margin-bottom: 6px; }
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      gap: 5px;
+    }
+    .mat-cell {
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .mat-cell.cur { background: var(--primary); color: #fff; transform: scale(1.06); }
+    .mat-cell.done { background: var(--success-soft); color: var(--success); }
+    .mat-cell.ref { background: var(--warn-soft); color: var(--warn); }
+
+    /* Cheat sheet & Quiz */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .cheat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .cheat-card h4 { margin: 0 0 10px; color: var(--primary); font-size: 0.96rem; }
+
+    .quiz-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .quiz-fb { margin-top: 8px; font-size: 0.84rem; font-weight: 600; display: none; }
+
+    /* Math display scrolling */
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 0.6em 0 !important; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.4); }
+      .main { margin-left: 0; padding: 16px 14px 60px; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .lab-panel, .mastery-group, .solution-toggle-bar button { display: none !important; }
+      .main { margin-left: 0; max-width: 100%; padding: 0; }
+      .solution-content.collapsed { display: block !important; }
+      .problem-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">Σ</div>
+          <div>
+            <div>数值分析期末复习</div>
+            <div class="brand-sub">6 大章节 · 10 道高频必考题</div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>复习掌握进度</span>
+            <span id="progressText">0 / 10</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll" id="sidebarNav">
+        <div class="nav-group-title">第 1 章 · 绪论与误差</div>
+        <a class="nav-item" href="#p1" data-pid="p1"><span class="status-dot" id="dot-p1"></span>题1：有效数字与相对误差限</a>
+
+        <div class="nav-group-title">第 2 章 · 插值与曲线拟合</div>
+        <a class="nav-item" href="#p2" data-pid="p2"><span class="status-dot" id="dot-p2"></span>题2：Lagrange 插值与截断误差</a>
+        <a class="nav-item" href="#p3" data-pid="p3"><span class="status-dot" id="dot-p3"></span>题3：差商表与 Newton 插值</a>
+        <a class="nav-item" href="#p4" data-pid="p4"><span class="status-dot" id="dot-p4"></span>题4：最小二乘二次曲线拟合</a>
+
+        <div class="nav-group-title">第 4 章 · 数值积分</div>
+        <a class="nav-item" href="#p5" data-pid="p5"><span class="status-dot" id="dot-p5"></span>题5：求积系数与代数精度</a>
+        <a class="nav-item" href="#p6" data-pid="p6"><span class="status-dot" id="dot-p6"></span>题6：复化求积误差与等份数</a>
+
+        <div class="nav-group-title">第 5 章 · 解线性方程组直接法</div>
+        <a class="nav-item" href="#p7" data-pid="p7"><span class="status-dot" id="dot-p7"></span>题7：直接三角分解法 (LU)</a>
+
+        <div class="nav-group-title">第 7 章 · 非线性方程(组)求根</div>
+        <a class="nav-item" href="#p8" data-pid="p8"><span class="status-dot" id="dot-p8"></span>题8：二分法求根与误差限</a>
+        <a class="nav-item" href="#p9" data-pid="p9"><span class="status-dot" id="dot-p9"></span>题9：非线性方程组牛顿迭代法</a>
+
+        <div class="nav-group-title">第 8 章 · 常微分方程数值解</div>
+        <a class="nav-item" href="#p10" data-pid="p10"><span class="status-dot" id="dot-p10"></span>题10：欧拉法/改进欧拉/RK4</a>
+
+        <div class="nav-group-title">考前冲刺工具</div>
+        <a class="nav-item" href="#cheatsheet"><span class="status-dot" style="background:var(--accent)"></span>必背公式速查卡</a>
+        <a class="nav-item" href="#quickquiz"><span class="status-dot" style="background:var(--primary)"></span>高频易错点自测</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Sticky Topbar -->
+      <div class="topbar">
+        <div class="toolbar-left">
+          <button class="btn mobile-menu-btn" id="menuToggle">☰ 目录</button>
+          <button class="btn active" data-filter="all">全部题目 (10)</button>
+          <button class="btn" data-filter="unmastered">只看未掌握</button>
+          <button class="btn" data-filter="review">只看需加强</button>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn" id="quizModeBtn" title="隐藏全部解答，像做真题一样检验自己">🧠 背题/自测模式：关</button>
+          <button class="btn" id="themeToggle">🌙 深色模式</button>
+          <button class="btn" onclick="window.print()">🖨️ 打印/存PDF</button>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <section class="hero">
+        <h1>数值分析期末重点题库 · 全解析与交互实验室</h1>
+        <p>已结合云盘全部 <strong>6 份原版课件</strong>（第 1、2、4、5、7、8 章）与 12 张课堂重点 PPT 深度校对：完全同步老师章节编号与符号体系，补全了课件课后思考题、官方答案校验及<strong>第 7 章 P63 原课件勘误</strong>，并内置 10 个可视化交互实验。</p>
+        <div class="hero-stats">
+          <span class="hero-pill">📚 6 份原版课件深度校对</span>
+          <span class="hero-pill">✅ 全步骤手算推导 + Python 验算</span>
+          <span class="hero-pill">🛠️ 含原课件勘误与思考题解析</span>
+          <span class="hero-pill">🧪 10 个交互式图形与步进沙盒</span>
+        </div>
+      </section>
+
+      <!-- ================= PROBLEM 1 ================= -->
+      <article class="problem-card" id="p1" data-pid="p1">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 1 章 · 误差分析</span>
+            <h2 class="card-title">题 1：有效数字的定义与相对误差限估算</h2>
+          </div>
+          <div class="mastery-group" data-pid="p1"></div>
+        </div>
+        <div class="card-body">
+          <div class="concept-box">
+            <div class="concept-title">📖 对应课件定义 2（有效数字）与定理 1（相对误差限）</div>
+            若近似值 $x^*$ 的误差限是某一位的半个单位，该位到 $x^*$ 的第一位非零数字共有 $n$ 位，则称 $x^*$ 有 $n$ 位有效数字。写成规格化形式：
+            $$x^* = \pm 10^m \times (a_1 + a_2 \times 10^{-1} + \cdots + a_n \times 10^{-(n-1)}), \quad a_1 \neq 0$$
+            满足绝对误差限 $|x - x^*| \le \frac{1}{2} \times 10^{m-n+1}$，由此推出<strong>定理 1（相对误差限上界）</strong>：
+            $$\varepsilon_r^* = \frac{|x - x^*|}{|x^*|} \le \frac{1}{2 a_1} \times 10^{-(n-1)}$$
+          </div>
+
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 例 3）</div>
+            要使 $\sqrt{20}$ 的近似值的相对误差限小于 $0.1\%$，需取几位有效数字？并写出对应的近似值。
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>确定首位有效数字 $a_1$：</strong>因为 $4^2 = 16 \lt 20 \lt 25 = 5^2$，所以 $\sqrt{20} = 4.47213595\cdots$，其首位非零数字为 $a_1 = 4$。
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>套用定理 1 建立不等式：</strong>设取 $n$ 位有效数字，则相对误差限满足
+                $$\varepsilon_r^* \le \frac{1}{2 a_1} \times 10^{-(n-1)} = \frac{1}{2 \times 4} \times 10^{-(n-1)} = 0.125 \times 10^{-(n-1)}$$
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>解不等式求最小整数 $n$：</strong>要求相对误差限小于 $0.1\% = 10^{-3}$，即
+                $$0.125 \times 10^{-(n-1)} \lt 10^{-3} \iff 10^{n-1} \gt 125$$
+                检验：$n=3$ 时 $0.125 \times 10^{-2} = 0.125\% \gt 0.1\%$（不满足）；$n=4$ 时 $0.125 \times 10^{-3} = 0.0125\% \lt 0.1\%$（满足！）。
+              </li>
+              <li class="step-item"><span class="step-num">4</span>
+                <strong>验证真实相对误差：</strong>取 4 位有效数字得 $\sqrt{20} \approx 4.472$，实际相对误差为 $\frac{|4.472136 - 4.472|}{4.472136} \approx 3.04 \times 10^{-5} = 0.00304\% \ll 0.1\%$。
+              </li>
+            </ol>
+            <div class="answer-banner"><strong>最终结论：</strong>需取 $n = 4$ 位有效数字，此时 $\sqrt{20} \approx 4.472$。</div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 考试避坑 & 原版课件配套小题（绪论 P58–60）</div>
+              1. <strong>定理 1 双向公式勿混淆</strong>：由有效数字位数推相对误差限用 $\frac{1}{2 a_1}\times 10^{-(n-1)}$；已知相对误差限反推至少有几位有效数字用 $\varepsilon_r^* \le \frac{1}{2(a_1+1)}\times 10^{-(n-1)}$。<br/>
+              2. <strong>课件例 1 易错（末尾零）</strong>：$8.000033$ 取 5 位有效数字必须写成 <strong>$8.0000$</strong>，不能写成 $8$（$8$ 只有 1 位有效数字）。<br/>
+              3. <strong>课件例 2 概念（量纲无关）</strong>：$g \approx 9.80\,\text{m/s}^2$ 与 $0.00980\,\text{km/s}^2$ <strong>都是 3 位有效数字</strong>，有效位数与小数点位置、单位无关；绝对误差有量纲，相对误差无量纲。
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验：有效数字与相对误差限计算器</div>
+              <div class="lab-controls">
+                <label>目标值：
+                  <select id="p1-target">
+                    <option value="20" selected>√20 ≈ 4.472136</option>
+                    <option value="2">√2 ≈ 1.414214</option>
+                    <option value="5">√5 ≈ 2.236068</option>
+                    <option value="99">√99 ≈ 9.949874</option>
+                  </select>
+                </label>
+                <label>有效数字位数 $n$ = <span id="p1-n-lbl">4</span>
+                  <input type="range" id="p1-n" min="1" max="6" value="4" />
+                </label>
+              </div>
+            </div>
+            <div class="lab-grid">
+              <div class="metric-card"><div class="metric-label">近似值 $x^*$（$n$ 位有效数字）</div><div class="metric-val" id="p1-approx">4.472</div></div>
+              <div class="metric-card"><div class="metric-label">定理1 相对误差限上界</div><div class="metric-val" id="p1-bound">0.0125%</div></div>
+              <div class="metric-card"><div class="metric-label">真实相对误差</div><div class="metric-val" id="p1-real">0.00304%</div></div>
+              <div class="metric-card"><div class="metric-label">是否满足 &lt; 0.1%</div><div class="metric-val ok" id="p1-pass">✅ 满足要求</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 2 ================= -->
+      <article class="problem-card" id="p2" data-pid="p2">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 2 章 · 插值法</span>
+            <h2 class="card-title">题 2：Lagrange 线性插值、抛物插值与截断误差估计</h2>
+          </div>
+          <div class="mastery-group" data-pid="p2"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 2.2 例 1）</div>
+            已知 $\sqrt{100} = 10,\ \sqrt{121} = 11,\ \sqrt{144} = 12$，用线性插值及抛物插值计算 $\sqrt{115}$ 的值，并估计截断误差。
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（课件仅给题目，此处补全完整步骤）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>线性插值（1 次 Lagrange 插值）：</strong>为减小误差，应选取离 $x=115$ 最近的且将其包含在内的两个节点 $x_0 = 100,\ x_1 = 121$（$y_0 = 10,\ y_1 = 11$）：
+                $$L_1(x) = y_0 \frac{x - x_1}{x_0 - x_1} + y_1 \frac{x - x_0}{x_1 - x_0}$$
+                代入 $x = 115$：
+                $$L_1(115) = 10 \times \frac{115 - 121}{100 - 121} + 11 \times \frac{115 - 100}{121 - 100} = 10 \times \frac{6}{21} + 11 \times \frac{15}{21} = \frac{225}{21} = \frac{75}{7} \approx 10.714286$$
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>线性插值截断误差估计：</strong>设 $f(x) = x^{1/2}$，则 $f'(x) = \frac{1}{2}x^{-1/2}$， $f''(x) = -\frac{1}{4}x^{-3/2}$。由余项公式：
+                $$R_1(115) = \frac{f''(\xi)}{2!}(115-100)(115-121) = \frac{-\frac{1}{4}\xi^{-3/2}}{2} \cdot (15)(-6) = \frac{45}{4}\xi^{-3/2}, \quad \xi \in (100, 121)$$
+                因 $\xi^{-3/2}$ 单调递减，代入两端点得精确上下界：
+                $$0.008452 \approx \frac{45}{4 \times 11^3} \lt R_1(115) \lt \frac{45}{4 \times 10^3} = 0.011250$$
+                即截断误差不超过 $0.01125$（精确值 $\sqrt{115} \approx 10.723805$，真实误差 $0.009520$ 恰好落入该区间！）。
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>抛物插值（2 次 Lagrange 插值）：</strong>利用全部三个节点 $x_0=100, x_1=121, x_2=144$：
+                $$l_0(115) = \frac{(115-121)(115-144)}{(100-121)(100-144)} = \frac{(-6)(-29)}{(-21)(-44)} = \frac{174}{924} = \frac{29}{154} \approx 0.188312$$
+                $$l_1(115) = \frac{(115-100)(115-144)}{(121-100)(121-144)} = \frac{15 \times (-29)}{21 \times (-23)} = \frac{145}{161} \approx 0.900621$$
+                $$l_2(115) = \frac{(115-100)(115-121)}{(144-100)(144-121)} = \frac{15 \times (-6)}{44 \times 23} = -\frac{45}{506} \approx -0.088933$$
+                （检验基函数和：$l_0 + l_1 + l_2 = 0.188312 + 0.900621 - 0.088933 = 1.000000$ ✅）
+                $$L_2(115) = 10 l_0(115) + 11 l_1(115) + 12 l_2(115) \approx 1.883117 + 9.906832 - 1.067194 = 10.722756$$
+              </li>
+              <li class="step-item"><span class="step-num">4</span>
+                <strong>抛物插值截断误差估计：</strong>求三阶导数 $f'''(x) = \frac{3}{8} x^{-5/2}$，则：
+                $$R_2(115) = \frac{f'''(\xi)}{3!}(115-100)(115-121)(115-144) = \frac{\frac{3}{8}\xi^{-5/2}}{6}\cdot (15)(-6)(-29) = \frac{1305}{8}\xi^{-5/2}, \quad \xi \in (100, 144)$$
+                代入 $\xi = 100$ 和 $\xi = 144$：
+                $$0.000656 \approx \frac{1305}{8 \times 12^5} \lt R_2(115) \lt \frac{1305}{8 \times 10^5} = 0.00163125$$
+                真实误差为 $10.723805 - 10.722756 = 0.001050$，同样精准落入理论估计界内！
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论：</strong>线性插值 $L_1(115) \approx 10.7143$（误差界 $0.01125$）；抛物插值 $L_2(115) \approx 10.7227$（精确 $10.722756$，误差界 $0.00163$）。
+            </div>
+            <div class="concept-box" style="margin-top:14px; margin-bottom:0;">
+              <div class="concept-title">🔥 补充：原版课件第 38 页紧跟思考题（跨章联动高频考点！）</div>
+              <strong>问 (1)：前面得到的两个近似值各有几位有效数字？</strong><br/>
+              • 线性插值 $L_1(115)=10.7143$：因 $|R_1(115)| \le 0.01125 \le 0.5\times 10^{-1} = 0.05$（但 $\gt 0.005$），准确到小数点后第 1 位，共有 <strong>3 位有效数字</strong>（可靠写成 $10.7$）。<br/>
+              • 抛物插值 $L_2(115)=10.7227$：因 $|R_2(115)| \le 0.00163 \le 0.5\times 10^{-2} = 0.005$（但 $\gt 0.0005$），准确到小数点后第 2 位，共有 <strong>4 位有效数字</strong>（可靠写成 $10.72$）。<br/>
+              <strong>问 (2)：结论说明什么问题？</strong><br/>
+              在适当范围内，增加插值节点、提高插值多项式次数（从线性升至抛物）能显著降低截断误差、增加有效数字位数（但节点过多且等距时可能引发 <strong>Runge 现象</strong>，此时改用分段低次插值或三次样条插值）。
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 考试高分技巧</div>
+              算完拉格朗日基函数 $l_0(x), l_1(x), l_2(x)$ 后，一定要顺手验算 $l_0(x)+l_1(x)+l_2(x)=1$！这 5 秒钟能帮你 100% 揪出加减符号算错的失误。
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互可视化：拖动插值点观察 $L_1(x)$ 与 $L_2(x)$ 误差变化</div>
+              <div class="lab-controls">
+                <label>求值点 $x$ = <span id="p2-x-lbl">115</span>
+                  <input type="range" id="p2-x" min="100" max="144" step="1" value="115" />
+                </label>
+              </div>
+            </div>
+            <canvas id="canvas-p2" class="viz-canvas"></canvas>
+            <div class="lab-grid">
+              <div class="metric-card"><div class="metric-label">精确值 $\sqrt{x}$</div><div class="metric-val" id="p2-exact">10.723805</div></div>
+              <div class="metric-card"><div class="metric-label">线性插值 $L_1(x)$</div><div class="metric-val" id="p2-l1">10.714286</div></div>
+              <div class="metric-card"><div class="metric-label">抛物插值 $L_2(x)$</div><div class="metric-val ok" id="p2-l2">10.722756</div></div>
+              <div class="metric-card"><div class="metric-label">$|R_2(x)|$ 真实误差 / 上界</div><div class="metric-val" id="p2-err">0.001050 / 0.001631</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 3 ================= -->
+      <article class="problem-card" id="p3" data-pid="p3">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 2 章 · 插值法</span>
+            <h2 class="card-title">题 3：差商表构造与 Newton 三次插值多项式</h2>
+          </div>
+          <div class="mastery-group" data-pid="p3"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 2.4 例 4）</div>
+            已知数据表如下，求满足以下插值条件的牛顿型插值多项式：
+            <div class="table-wrap" style="margin-bottom:0; background:var(--surface);">
+              <table>
+                <tr><th>$x_i$</th><td>$1$</td><td>$3$</td><td>$4$</td><td>$7$</td></tr>
+                <tr><th>$f(x_i)$</th><td>$0$</td><td>$2$</td><td>$15$</td><td>$12$</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（补全差商表与展开验算）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>逐阶计算差商：</strong>利用递推公式 $f[x_i,\dots,x_{i+k}] = \dfrac{f[x_{i+1},\dots,x_{i+k}] - f[x_i,\dots,x_{i+k-1}]}{x_{i+k} - x_i}$：
+                <ul>
+                  <li>一阶差商：$f[1,3]=\frac{2-0}{3-1}=1$，$f[3,4]=\frac{15-2}{4-3}=13$，$f[4,7]=\frac{12-15}{7-4}=-1$；</li>
+                  <li>二阶差商：$f[1,3,4]=\frac{13-1}{4-1}=4$，$f[3,4,7]=\frac{-1-13}{7-3}=-3.5$；</li>
+                  <li>三阶差商：$f[1,3,4,7]=\frac{-3.5-4}{7-1}=\frac{-7.5}{6}=-1.25$。</li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>列出完整差商表</strong>（点击下方交互实验室中的任意单元格可查看推导来源！绿色框为对角线系数）：
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>$x_i$</th><th>零阶 $f(x_i)$</th><th>一阶差商</th><th>二阶差商</th><th>三阶差商</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>$1$</td><td style="font-weight:700;color:var(--success)">$0$</td><td></td><td></td><td></td></tr>
+                      <tr><td>$3$</td><td>$2$</td><td style="font-weight:700;color:var(--success)">$1$</td><td></td><td></td></tr>
+                      <tr><td>$4$</td><td>$15$</td><td>$13$</td><td style="font-weight:700;color:var(--success)">$4$</td><td></td></tr>
+                      <tr><td>$7$</td><td>$12$</td><td>$-1$</td><td>$-3.5$</td><td style="font-weight:700;color:var(--success)">$-1.25$</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>写出牛顿三次插值多项式：</strong>取差商表主对角线元素 $0,\ 1,\ 4,\ -1.25$：
+                $$N_3(x) = 0 + 1\cdot(x-1) + 4(x-1)(x-3) - 1.25(x-1)(x-3)(x-4)$$
+              </li>
+              <li class="step-item"><span class="step-num">4</span>
+                <strong>展开化简并回代验证：</strong>
+                $$N_3(x) = -1.25x^3 + 14x^2 - 38.75x + 26$$
+                验算：$N_3(1)=0$，$N_3(3)=2$，$N_3(4)=15$，$N_3(7)=12$，四点全部吻合！
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论：</strong>$N_3(x) = (x-1) + 4(x-1)(x-3) - 1.25(x-1)(x-3)(x-4)$（展开为 $-1.25x^3 + 14x^2 - 38.75x + 26$）。
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 考试避坑提醒</div>
+              算高阶差商时，<strong>分母是首尾两个节点之差 $x_{i+k} - x_i$</strong>（例如算 $f[1,3,4,7]$ 分母是 $7-1=6$），而不是相邻节点之差！另外，若题目只要求写牛顿型插值多项式，保留嵌套形式即可得分，无需强行展开以免算错。
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验：点击差商表格子高亮依赖关系</div>
+              <div id="p3-formula-display" style="font-size:0.86rem;font-weight:700;color:var(--accent);">👆 点击下方任意差商数值查看它的分子与分母来源</div>
+            </div>
+            <div class="table-wrap">
+              <table id="dd-interactive-table">
+                <thead>
+                  <tr><th>节点 $x_i$</th><th>$0$ 阶 $f[x_i]$</th><th>$1$ 阶 $f[x_i,x_{i+1}]$</th><th>$2$ 阶 $f[\cdot,\cdot,\cdot]$</th><th>$3$ 阶 $f[\cdot,\cdot,\cdot,\cdot]$</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>1</b></td>
+                    <td class="dd-cell dd-diag" data-r="0" data-c="0">0</td>
+                    <td>—</td><td>—</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td><b>3</b></td>
+                    <td class="dd-cell" data-r="1" data-c="0">2</td>
+                    <td class="dd-cell dd-diag" data-r="1" data-c="1">1</td>
+                    <td>—</td><td>—</td>
+                  </tr>
+                  <tr>
+                    <td><b>4</b></td>
+                    <td class="dd-cell" data-r="2" data-c="0">15</td>
+                    <td class="dd-cell" data-r="2" data-c="1">13</td>
+                    <td class="dd-cell dd-diag" data-r="2" data-c="2">4</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td><b>7</b></td>
+                    <td class="dd-cell" data-r="3" data-c="0">12</td>
+                    <td class="dd-cell" data-r="3" data-c="1">-1</td>
+                    <td class="dd-cell" data-r="3" data-c="2">-3.5</td>
+                    <td class="dd-cell dd-diag" data-r="3" data-c="3">-1.25</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <canvas id="canvas-p3" class="viz-canvas" style="height:240px;"></canvas>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 4 ================= -->
+      <article class="problem-card" id="p4" data-pid="p4">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 2 章 · 曲线拟合</span>
+            <h2 class="card-title">题 4：最小二乘法求二次拟合多项式</h2>
+          </div>
+          <div class="mastery-group" data-pid="p4"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 2.9 例题）</div>
+            求以下 9 组数据的最小二乘二次拟合多项式 $P_2(x) = a_0 + a_1 x + a_2 x^2$：
+            <div class="table-wrap" style="margin-bottom:0; background:var(--surface);">
+              <table>
+                <tr><th>$x_i$</th><td>$-1$</td><td>$-0.75$</td><td>$-0.5$</td><td>$-0.25$</td><td>$0$</td><td>$0.25$</td><td>$0.5$</td><td>$0.75$</td><td>$1$</td></tr>
+                <tr><th>$y_i$</th><td>$-0.2209$</td><td>$0.3295$</td><td>$0.8826$</td><td>$1.4392$</td><td>$2.0003$</td><td>$2.5645$</td><td>$3.1334$</td><td>$3.7601$</td><td>$4.2836$</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（补全法方程构造与各项求和）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>建立法方程组：</strong>令偏差平方和 $I(a_0, a_1, a_2) = \sum_{i=1}^9 (a_0 + a_1 x_i + a_2 x_i^2 - y_i)^2$，分别对 $a_0, a_1, a_2$ 求偏导并令为 $0$，得法方程：
+                $$\begin{pmatrix} n & \sum x_i & \sum x_i^2 \\ \sum x_i & \sum x_i^2 & \sum x_i^3 \\ \sum x_i^2 & \sum x_i^3 & \sum x_i^4 \end{pmatrix} \begin{pmatrix} a_0 \\ a_1 \\ a_2 \end{pmatrix} = \begin{pmatrix} \sum y_i \\ \sum x_i y_i \\ \sum x_i^2 y_i \end{pmatrix}$$
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>巧妙利用对称性求系数矩阵：</strong>节点 $x_i$ 关于 $0$ 严格对称！因此所有奇次幂之和立得为 $0$：
+                <ul>
+                  <li>$n = 9$，$\sum x_i = 0$，$\sum x_i^3 = 0$；</li>
+                  <li>$\sum x_i^2 = 2(1^2 + 0.75^2 + 0.5^2 + 0.25^2) = 2(1 + 0.5625 + 0.25 + 0.0625) = 3.75$；</li>
+                  <li>$\sum x_i^4 = 2(1^4 + 0.75^4 + 0.5^4 + 0.25^4) = 2(1 + 0.31640625 + 0.0625 + 0.00390625) = 2.765625 \approx 2.7656$。</li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>计算右端项：</strong>
+                <ul>
+                  <li>$\sum y_i = 18.1723$；</li>
+                  <li>$\sum x_i y_i = 1(4.2836+0.2209) + 0.75(3.7601-0.3295) + 0.5(3.1334-0.8826) + 0.25(2.5645-1.4392) = 8.484175 \approx 8.4842$；</li>
+                  <li>$\sum x_i^2 y_i = 1(4.2836-0.2209) + 0.5625(3.7601+0.3295) + 0.25(3.1334+0.8826) + 0.0625(2.5645+1.4392) = 7.617331 \approx 7.6173$。</li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">4</span>
+                <strong>解线性方程组：</strong>代入得解耦后的超简方程组：
+                $$\begin{cases} 9a_0 + 3.75a_2 = 18.1723 \\ 3.75a_1 = 8.4842 \\ 3.75a_0 + 2.7656a_2 = 7.6173 \end{cases}$$
+                由第 2 式直接得 $a_1 = 8.4842 / 3.75 \approx 2.2625$；联立第 1、3 式消元解得 $a_0 \approx 2.0034$，$a_2 \approx 0.0378$（精确不舍入解为 $a_0=2.00337,\ a_1=2.26245,\ a_2=0.03785$）。
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论：</strong>最小二乘二次拟合多项式为 $P_2(x) = 2.0034 + 2.2625x + 0.0378x^2$（残差平方和 $S \approx 0.00207$）。
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 考试提速秘籍</div>
+              看到对称节点 $x_i$ 时，算 $\sum x_i y_i$ 可以直接把对称项配对成 $|x_i|(y_+ - y_-)$，算 $\sum x_i^2 y_i$ 配对成 $x_i^2(y_+ + y_-)$，计算器按键次数直接减半，还极不容易按错负号！
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验：切换拟合次数，对比曲线与残差平方和</div>
+              <div class="lab-controls">
+                <button class="btn btn-sm p4-deg-btn" data-deg="1">1 次（直线拟合）</button>
+                <button class="btn btn-sm active p4-deg-btn" data-deg="2">2 次（本题抛物线）</button>
+                <button class="btn btn-sm p4-deg-btn" data-deg="3">3 次（三次拟合）</button>
+              </div>
+            </div>
+            <canvas id="canvas-p4" class="viz-canvas"></canvas>
+            <div class="lab-grid">
+              <div class="metric-card" style="grid-column: span 2;"><div class="metric-label">拟合多项式 $P_k(x)$</div><div class="metric-val" id="p4-poly">2.0034 + 2.2625x + 0.0378x²</div></div>
+              <div class="metric-card"><div class="metric-label">残差平方和 $\sum (P_k(x_i)-y_i)^2$</div><div class="metric-val ok" id="p4-sse">0.002068</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 5 ================= -->
+      <article class="problem-card" id="p5" data-pid="p5">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 4 章 · 数值积分</span>
+            <h2 class="card-title">题 5：待定系数法求求积公式与最高代数精度</h2>
+          </div>
+          <div class="mastery-group" data-pid="p5"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 代数精度）</div>
+            已知求积公式 $\displaystyle\int_{-1}^{1} f(x)\,\mathrm{d}x \approx A_0 f(-1) + A_1 f(0) + A_2 f(1)$，试确定系数 $A_0, A_1, A_2$，使得上式的代数精度尽可能高，并指出其代数精度是多少。
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（特别补全 $x^3, x^4$ 检验步！）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>待定系数建立方程组：</strong>公式有 3 个未知系数 $A_0, A_1, A_2$，令其对 $f(x) = 1,\ x,\ x^2$ 均精确成立：
+                <ul>
+                  <li>$f(x)=1$：$\int_{-1}^1 1\,\mathrm{d}x = 2 \implies A_0 + A_1 + A_2 = 2$；</li>
+                  <li>$f(x)=x$：$\int_{-1}^1 x\,\mathrm{d}x = 0 \implies -A_0 + A_2 = 0$；</li>
+                  <li>$f(x)=x^2$：$\int_{-1}^1 x^2\,\mathrm{d}x = \frac{2}{3} \implies A_0 + A_2 = \frac{2}{3}$。</li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>联立求解：</strong>由后两式得 $A_0 = A_2 = \dfrac{1}{3}$，代入第一式得 $A_1 = \dfrac{4}{3}$。即得 $[-1,1]$ 上的<strong>辛普森 (Simpson) 公式</strong>：
+                $$\int_{-1}^{1} f(x)\,\mathrm{d}x \approx \frac{1}{3}\bigl[f(-1) + 4f(0) + f(1)\bigr]$$
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>【必考得分步】检验更高次幂确定精确的代数精度：</strong>
+                <ul>
+                  <li>代入 $f(x) = x^3$：左端 $\int_{-1}^1 x^3\,\mathrm{d}x = 0$，右端 $\frac{1}{3}[(-1)^3 + 4(0)^3 + 1^3] = 0$，<strong>精确成立！</strong></li>
+                  <li>代入 $f(x) = x^4$：左端 $\int_{-1}^1 x^4\,\mathrm{d}x = \frac{2}{5}$，右端 $\frac{1}{3}[(-1)^4 + 4(0)^4 + 1^4] = \frac{2}{3} \neq \frac{2}{5}$，<strong>不成立！</strong></li>
+                </ul>
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论：</strong>$A_0 = \frac{1}{3},\ A_1 = \frac{4}{3},\ A_2 = \frac{1}{3}$，该求积公式具有 <strong>3 次代数精度</strong>。
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 阅卷老师最常扣分点 & 课件核心定理（第 4 章 PPT）</div>
+              1. <strong>标准判定口诀</strong>：依次代入 $f(x)=1, x, x^2, x^3, \dots$，若<strong>第一个不成立的是 $x^m$，则代数精度为 $m-1$</strong>。本题对 $x^3$ 成立、对 $x^4$ 不成立，故为 <strong>3 次</strong>。<br/>
+              2. <strong>课件重要定理</strong>：对于 $n$ 阶 Newton-Cotes 求积公式，当 <strong>$n$ 为偶数时，代数精度至少达到 $n+1$</strong>（如 $n=2$ 辛普森精度为 $3$，$n=4$ 科特斯精度为 $5$）。
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互验算：逐次测试 $f(x) = x^k$ 验证代数精度</div>
+              <div class="lab-controls">
+                <label>选择幂次 $k$ = <span id="p5-k-lbl">3</span>
+                  <input type="range" id="p5-k" min="0" max="6" value="3" />
+                </label>
+              </div>
+            </div>
+            <div class="lab-grid">
+              <div class="metric-card"><div class="metric-label">精确积分 $\int_{-1}^1 x^k \mathrm{d}x$</div><div class="metric-val" id="p5-exact">0.000000</div></div>
+              <div class="metric-card"><div class="metric-label">求积公式近似值</div><div class="metric-val" id="p5-quad">0.000000</div></div>
+              <div class="metric-card"><div class="metric-label">误差 $|I - Q|$</div><div class="metric-val" id="p5-err">0.000000</div></div>
+              <div class="metric-card"><div class="metric-label">结论</div><div class="metric-val ok" id="p5-res">✅ 精确成立（k=3 仍精确！）</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 6 ================= -->
+      <article class="problem-card" id="p6" data-pid="p6">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 4 章 · 数值积分</span>
+            <h2 class="card-title">题 6：复化梯形与复化辛普森公式的截断误差与等份数估算</h2>
+          </div>
+          <div class="mastery-group" data-pid="p6"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 复化求积公式的截断误差）</div>
+            若采用复化梯形公式和复化辛普森公式分别计算 $I = \displaystyle\int_0^1 \mathrm{e}^{x^2}\,\mathrm{d}x$，如果要求计算结果的误差不超过 $\dfrac{1}{2} \times 10^{-6}$，试估算两种公式分别需要将积分区间划分的等份数。
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（课件只求了导数，此处补全完整等份数推导）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>求被积函数 $f(x) = \mathrm{e}^{x^2}$ 的各阶导数与 $[0,1]$ 上最大值：</strong>
+                <ul>
+                  <li>$f'(x) = 2x\mathrm{e}^{x^2}$；</li>
+                  <li>$f''(x) = 2(1+2x^2)\mathrm{e}^{x^2}$，在 $[0,1]$ 上单调递增，故 $M_2 = \max_{[0,1]} |f''(x)| = f''(1) = 6\mathrm{e} \approx 16.3097$；</li>
+                  <li>$f'''(x) = 4(3x+2x^3)\mathrm{e}^{x^2}$；</li>
+                  <li>$f^{(4)}(x) = 4(3+12x^2+4x^4)\mathrm{e}^{x^2}$，在 $[0,1]$ 上单调递增，故 $M_4 = \max_{[0,1]} |f^{(4)}(x)| = f^{(4)}(1) = 76\mathrm{e} \approx 206.5894$。</li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>复化梯形公式所需等份数 $n$：</strong>区间 $[a,b]=[0,1]$，$h = \frac{1}{n}$，截断误差公式为
+                $$|R_T| = \left|-\frac{b-a}{12}h^2 f''(\eta)\right| \le \frac{1}{12 n^2} M_2 = \frac{6\mathrm{e}}{12 n^2} = \frac{\mathrm{e}}{2 n^2}$$
+                令 $\dfrac{\mathrm{e}}{2n^2} \le \dfrac{1}{2}\times 10^{-6}$，得：
+                $$n^2 \ge \mathrm{e} \times 10^6 \implies n \ge \sqrt{\mathrm{e}} \times 10^3 \approx 1648.72 \implies n \ge 1649$$
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>复化辛普森公式所需等份数（重点区分两种教材记法！）：</strong>
+                <ul>
+                  <li><strong>记法 A（将 $[0,1]$ 分为 $m$ 个大等份，每份再取中点用一次辛普森，$H=\frac{1}{m}$，总节点 $2m+1$ 个）：</strong>
+                  $$|R_S| \le \frac{b-a}{2880} H^4 M_4 = \frac{76\mathrm{e}}{2880 m^4} \le \frac{1}{2}\times 10^{-6} \implies m^4 \ge \frac{76\mathrm{e}}{1440}\times 10^6 \approx 143464.9 \implies m \ge 19.46$$
+                  故需取 $m = 20$ 个辛普森子段（对应总共 $2m = 40$ 个小等份）。</li>
+                  <li><strong>记法 B（直接将 $[0,1]$ 分为 $N$ 个小等份，$N$ 为偶数，步长 $h = \frac{1}{N}$）：</strong>
+                  $$|R_S| \le \frac{b-a}{180} h^4 M_4 = \frac{76\mathrm{e}}{180 N^4} \le \frac{1}{2}\times 10^{-6} \implies N^4 \ge \frac{76\mathrm{e}}{90}\times 10^6 \approx 2295438 \implies N \ge 38.92$$
+                  取偶数得 $N = 40$ 等份。</li>
+                </ul>
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论（与原版第 4 章 PPT 官方答案完全一致！）：</strong>复化梯形公式取 <strong>$n = 1649$ 等份</strong>；复化辛普森公式取 <strong>$N = 40$ 等份</strong>（即 $20$ 个辛普森子段）。高阶公式效率优势惊人！
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 考试防混淆必背</div>
+              复化辛普森分母是 <strong>180 还是 2880</strong>？记住 $2880 = 180 \times 2^4$！如果你写的步长 $h = \frac{b-a}{2n}$（小步长），分母是 <strong>180</strong>；如果你写的步长 $H = \frac{b-a}{n}$（一个辛普森子段的宽），分母是 <strong>2880</strong>。答题时把“将 $[0,1]$ 分为 $n$ 等份（或 $2n$ 等份），步长 $h=\dots$”写清楚，绝对不丢分！
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互对比：调节等份数，实测 $\int_0^1 e^{x^2}\mathrm{d}x$ 收敛速度</div>
+              <div class="lab-controls">
+                <label>复化梯形等份 $n_T$ = <span id="p6-nt-lbl">40</span>
+                  <input type="range" id="p6-nt" min="2" max="2000" step="2" value="40" />
+                </label>
+                <label>复化辛普森小等份 $N_S$ = <span id="p6-ns-lbl">40</span>
+                  <input type="range" id="p6-ns" min="2" max="60" step="2" value="40" />
+                </label>
+              </div>
+            </div>
+            <div class="lab-grid">
+              <div class="metric-card"><div class="metric-label">梯形误差上界 $|R_T|$</div><div class="metric-val" id="p6-rt">—</div></div>
+              <div class="metric-card"><div class="metric-label">梯形实际计算值</div><div class="metric-val" id="p6-vt">—</div></div>
+              <div class="metric-card"><div class="metric-label">辛普森误差上界 $|R_S|$</div><div class="metric-val ok" id="p6-rs">—</div></div>
+              <div class="metric-card"><div class="metric-label">辛普森实际计算值</div><div class="metric-val ok" id="p6-vs">—</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 7 ================= -->
+      <article class="problem-card" id="p7" data-pid="p7">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 5 章 · 解线性方程组直接法</span>
+            <h2 class="card-title">题 7：直接三角分解法（Doolittle LU 分解）解线性方程组</h2>
+          </div>
+          <div class="mastery-group" data-pid="p7"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 直接三角分解法例题）</div>
+            用直接三角分解法（Doolittle 分解 $A = LU$）解线性方程组：
+            $$\begin{bmatrix} 1 & 2 & 3 \\ 2 & 5 & 2 \\ 3 & 1 & 5 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} 14 \\ 18 \\ 20 \end{bmatrix}$$
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（补全每个 $u_{ij}, l_{ij}$ 计算过程）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>核心口诀：“算一行 $U$，再算一列 $L$”</strong>（其中 $L$ 是单位下三角矩阵，主对角元全为 $1$）：
+                <ul>
+                  <li><strong>第 1 行 $U$：</strong>$u_{11}=1,\ u_{12}=2,\ u_{13}=3$（直接抄 $A$ 的第 1 行）。</li>
+                  <li><strong>第 1 列 $L$：</strong>$l_{21} = a_{21}/u_{11} = 2/1 = 2$；$l_{31} = a_{31}/u_{11} = 3/1 = 3$。</li>
+                  <li><strong>第 2 行 $U$：</strong>
+                    $u_{22} = a_{22} - l_{21}u_{12} = 5 - 2\times 2 = 1$；
+                    $u_{23} = a_{23} - l_{21}u_{13} = 2 - 2\times 3 = -4$。
+                  </li>
+                  <li><strong>第 2 列 $L$：</strong>
+                    $l_{32} = \dfrac{a_{32} - l_{31}u_{12}}{u_{22}} = \dfrac{1 - 3\times 2}{1} = -5$。
+                  </li>
+                  <li><strong>第 3 行 $U$：</strong>
+                    $u_{33} = a_{33} - l_{31}u_{13} - l_{32}u_{23} = 5 - 3\times 3 - (-5)\times(-4) = 5 - 9 - 20 = -24$。
+                  </li>
+                </ul>
+                得分解结果：
+                $$A = LU = \begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 3 & -5 & 1 \end{bmatrix} \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & -4 \\ 0 & 0 & -24 \end{bmatrix}$$
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>前代法解下三角方程组 $Ly = b$：</strong>
+                $$\begin{cases} y_1 = 14 \\ 2y_1 + y_2 = 18 \implies y_2 = 18 - 28 = -10 \\ 3y_1 - 5y_2 + y_3 = 20 \implies y_3 = 20 - 42 - 50 = -72 \end{cases} \implies y = (14,\ -10,\ -72)^T$$
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>回代法解上三角方程组 $Ux = y$：</strong>
+                $$\begin{cases} -24x_3 = -72 \implies x_3 = 3 \\ x_2 - 4x_3 = -10 \implies x_2 = -10 + 12 = 2 \\ x_1 + 2x_2 + 3x_3 = 14 \implies x_1 = 14 - 4 - 9 = 1 \end{cases} \implies x = (1,\ 2,\ 3)^T$$
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论：</strong>方程组的解为 $x = (1,\ 2,\ 3)^T$（代入原方程 $1+4+9=14,\ 2+10+6=18,\ 3+2+15=20$ 完全正确！）。
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 原版第 5 章 PPT 高频概念考点</div>
+              1. <strong>LU 分解存在唯一条件</strong>：若系数矩阵 $A$ 的<strong>所有顺序主子式均不为 $0$</strong>，则 $A=LU$（$L$ 为单位下三角阵）唯一存在。<br/>
+              2. <strong>三大直接法辨析</strong>：Doolittle（$L$ 为单位下三角）、Crout（$U$ 为单位上三角）、Cholesky 平方根法（$A=LL^T$，要求 $A$ <strong>对称正定</strong>）。<br/>
+              3. <strong>为何引入列主元</strong>：防止顺序消元中出现极小主元作除数，抑制舍入误差急剧增长。
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互步进演示：逐元素填充 $L$ 和 $U$ 矩阵</div>
+              <div class="lab-controls">
+                <button class="btn btn-sm" id="lu-prev">⬅ 上一步</button>
+                <button class="btn btn-sm btn-primary" id="lu-next">下一步 ➡</button>
+                <button class="btn btn-sm" id="lu-reset">重置</button>
+              </div>
+            </div>
+            <div id="lu-desc" style="text-align:center;font-weight:700;color:var(--primary);margin-bottom:8px;">步骤 0/8：点击“下一步”开始 Doolittle 分解</div>
+            <div class="matrix-row-wrap">
+              <div class="mat-box">
+                <div class="mat-title">系数矩阵 A</div>
+                <div class="mat-grid" id="mat-A"></div>
+              </div>
+              <div style="font-weight:800;font-size:1.2rem;">=</div>
+              <div class="mat-box">
+                <div class="mat-title">单位下三角 L</div>
+                <div class="mat-grid" id="mat-L"></div>
+              </div>
+              <div style="font-weight:800;font-size:1.2rem;">×</div>
+              <div class="mat-box">
+                <div class="mat-title">上三角 U</div>
+                <div class="mat-grid" id="mat-U"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 8 ================= -->
+      <article class="problem-card" id="p8" data-pid="p8">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 7 章 · 非线性方程求根</span>
+            <h2 class="card-title">题 8：二分法求方程零点与误差限估计</h2>
+          </div>
+          <div class="mastery-group" data-pid="p8"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 第 7 页例题）</div>
+            设 $f(x) = \sin x - (x/2)^2$，已知 $f(2) \lt 0,\ f(1.5) \gt 0$，用二分法求在区间 $[1.5, 2]$ 内零点的近似值（二分 5 次后取中点），并给出误差限。
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（补全每步精确函数值）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>确认有根区间（零点存在定理）：</strong>$f(x)$ 在 $[1.5, 2]$ 连续（注意 $\sin x$ 中 $x$ 为<strong>弧度制</strong>！），计算端点值：$f(1.5) = \sin 1.5 - 0.75^2 \approx +0.4350 \gt 0$，$f(2) = \sin 2 - 1^2 \approx -0.0907 \lt 0$，满足 $f(1.5)f(2) \lt 0$。
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>逐步二分列表：</strong>每次取中点 $x_n = \frac{a_{n-1}+b_{n-1}}{2}$，保留使两端函数值异号的子区间：
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>步数 $n$</th><th>中点 $x_n$</th><th>函数值 $f(x_n)$（弧度制）</th><th>符号</th><th>新的有根区间 $(a_n, b_n)$</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>$0$</td><td>—</td><td>$f(1.5)=+0.4350,\ f(2)=-0.0907$</td><td>异号</td><td>$(1.5,\ 2)$</td></tr>
+                      <tr><td>$1$</td><td>$1.75$</td><td>$+0.218361$</td><td>$\gt 0$</td><td>$(1.75,\ 2)$</td></tr>
+                      <tr><td>$2$</td><td>$1.875$</td><td>$+0.075180$</td><td>$\gt 0$</td><td>$(1.875,\ 2)$</td></tr>
+                      <tr><td>$3$</td><td>$1.9375$</td><td>$-0.004962$</td><td>$\lt 0$</td><td>$(1.875,\ 1.9375)$</td></tr>
+                      <tr><td>$4$</td><td>$1.90625$</td><td>$+0.035814$</td><td>$\gt 0$</td><td>$(1.90625,\ 1.9375)$</td></tr>
+                      <tr class="highlight-row"><td>$5$</td><td>$1.921875$</td><td>$+0.015601$</td><td>$\gt 0$</td><td>$(1.921875,\ 1.9375)$</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>取近似根与计算误差限：</strong>取第 5 步有根区间的中点作为近似根：
+                $$\alpha \approx x_6 = \frac{1.921875 + 1.9375}{2} = 1.9296875$$
+                由于区间长度已缩小为 $\frac{b-a}{2^5}$，中点到真实根的最大距离为其一半：
+                $$|\alpha - x_6| \le \frac{1}{2^6}(b-a) = \frac{0.5}{64} = \frac{1}{128} = 0.0078125$$
+                （注：精确根为 $1.933754$，实际误差 $0.004066 \le 0.0078125$。）
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论：</strong>近似零点 $x_6 = 1.9296875$，误差限为 $\dfrac{1}{128} = 0.0078125$。
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 考场血泪教训 & 原版第 7 章 P8 优缺点必背</div>
+              1. 用科学计算器算 $\sin(1.75)$ 时，<strong>千万要把计算器调成弧度制 RAD</strong>，用角度制 DEG 会全盘皆错！<br/>
+              2. 若题目反问“要求误差限不超过 $\varepsilon$，至少需要二分多少次？”，套用 $\frac{b-a}{2^{k+1}} \le \varepsilon$ 解出 $k$。<br/>
+              3. <strong>课件原话（简答题高频）</strong>：二分法优点是①简单、②对 $f(x)$ 要求不高（只要连续即可）；缺点是①<strong>无法求复根及偶重根</strong>（函数不变号）、②收敛慢（线性收敛）。
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互动画：二分法动态收缩有根区间</div>
+              <div class="lab-controls">
+                <button class="btn btn-sm btn-primary" id="bisect-step">⚡ 执行一次二分</button>
+                <button class="btn btn-sm" id="bisect-reset">重置区间 [1.5, 2.0]</button>
+                <span id="bisect-info" style="font-weight:700;color:var(--primary);">步数 n=0，区间 (1.5, 2)</span>
+              </div>
+            </div>
+            <canvas id="canvas-p8" class="viz-canvas"></canvas>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 9 ================= -->
+      <article class="problem-card" id="p9" data-pid="p9">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 7 章 · 非线性方程组</span>
+            <h2 class="card-title">题 9：二元非线性方程组的牛顿迭代法</h2>
+          </div>
+          <div class="mastery-group" data-pid="p9"></div>
+        </div>
+        <div class="card-body">
+          <div class="concept-box">
+            <div class="concept-title">📖 对应课件第 60 页原理（二元泰勒线性化 → 雅可比矩阵）</div>
+            对 $\begin{cases} f(x,y)=0 \\ g(x,y)=0 \end{cases}$ 在 $w_k=(x_k,y_k)^T$ 处做一阶泰勒展开并令线性部分为 $0$，得牛顿迭代格式：
+            $$J(w_k)\,\Delta w_k = -F(w_k), \qquad w_{k+1} = w_k + \Delta w_k$$
+            其中雅可比矩阵 $J(w) = \begin{pmatrix} \frac{\partial f}{\partial x} & \frac{\partial f}{\partial y} \\ \frac{\partial g}{\partial x} & \frac{\partial g}{\partial y} \end{pmatrix}$。实操中<strong>不要先求 $J^{-1}$</strong>，直接解二元线性方程组 $J(w_k)\Delta w_k = -F(w_k)$ 更简便！
+          </div>
+
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 第 62 页例 1）</div>
+            用牛顿法求解非线性方程组：
+            $$\begin{cases} f(x,y) = 4 - x^2 - y^2 = 0 \\ g(x,y) = 1 - \mathrm{e}^x - y = 0 \end{cases}$$
+            取初始值 $w_0 = \begin{pmatrix} 1 \\ -1.7 \end{pmatrix}$。
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（课件止步于 $J(w_0), F(w_0)$，此处补全完整迭代过程）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>写出函数向量 $F(w)$ 与雅可比矩阵 $J(w)$：</strong>
+                $$F(w) = \begin{pmatrix} 4 - x^2 - y^2 \\ 1 - \mathrm{e}^x - y \end{pmatrix}, \qquad J(w) = \begin{pmatrix} -2x & -2y \\ -\mathrm{e}^x & -1 \end{pmatrix}$$
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>第 1 次迭代（$k=0$）：</strong>代入 $w_0 = (1,\ -1.7)^T$（$\mathrm{e}^1 \approx 2.71828$）：
+                $$F(w_0) = \begin{pmatrix} 4 - 1^2 - (-1.7)^2 \\ 1 - 2.71828 - (-1.7) \end{pmatrix} = \begin{pmatrix} 0.11 \\ -0.01828 \end{pmatrix}, \quad J(w_0) = \begin{pmatrix} -2 & 3.4 \\ -2.71828 & -1 \end{pmatrix}$$
+                解线性方程组 $J(w_0)\Delta w_0 = -F(w_0)$：
+                $$\begin{cases} -2\Delta x_0 + 3.4\Delta y_0 = -0.11 \\ -2.71828\Delta x_0 - \Delta y_0 = 0.01828 \end{cases}$$
+                用克莱姆法则（或消元法）：系数行列式 $D = (-2)(-1) - 3.4(-2.71828) = 11.24215$，
+                $$\Delta x_0 = \frac{(-0.11)(-1) - 3.4(0.01828)}{11.24215} = \frac{0.04785}{11.24215} \approx +0.004256$$
+                $$\Delta y_0 = \frac{(-2)(0.01828) - (-0.11)(-2.71828)}{11.24215} = \frac{-0.33557}{11.24215} \approx -0.029850$$
+                故第 1 步近似解为：
+                $$w_1 = w_0 + \Delta w_0 = \begin{pmatrix} 1.004256 \\ -1.729850 \end{pmatrix}$$
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>继续迭代展示二阶收敛（Python 精确验算表）：</strong>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>迭代 $k$</th><th>$x_k$</th><th>$y_k$</th><th>$f(x_k,y_k)$</th><th>$g(x_k,y_k)$</th><th>$\Delta x_k$</th><th>$\Delta y_k$</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>$0$</td><td>$1.000000$</td><td>$-1.700000$</td><td>$+0.110000$</td><td>$-0.018282$</td><td>$+0.004256$</td><td>$-0.029850$</td></tr>
+                      <tr><td>$1$</td><td>$1.004256$</td><td>$-1.729850$</td><td>$-0.000909$</td><td>$-0.000025$</td><td>$-0.000087$</td><td>$+0.000212$</td></tr>
+                      <tr class="highlight-row"><td>$2$</td><td>$1.004169$</td><td>$-1.729637$</td><td>$-3.6\times 10^{-8}$</td><td>$-1.0\times 10^{-8}$</td><td>$-3.4\times 10^{-9}$</td><td>$+8.4\times 10^{-9}$</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>最终结论：</strong>仅需 2 步即收敛至 6 位小数精度，$w^* \approx (1.004169,\ -1.729637)^T$。
+            </div>
+            <div class="pitfall-box" style="background:var(--danger-soft); border-left-color:var(--danger);">
+              <div class="pitfall-title" style="color:var(--danger);">🚨 高能预警：原版第 7 章 PDF 第 63 页存在明显印刷/计算错误！</div>
+              核对云盘原版课件《数值分析07-非线性方程的数值解法.pdf》第 63 页发现：第一行正确写了 $J\Delta w = -F(w_0)$，但第二行代入数值时<strong>漏掉了负号</strong>（把右端项写成了 $+0.11,\ -0.01828$），且给出的 $\Delta x=0.0259872,\ \Delta y=0.0476395$ 代回方程并不满足第二个方程！<br/>
+              <strong>考试千万不要死背课件 P63 的错误数值！</strong>记住正确公式 $J(w_k)\Delta w_k = -F(w_k)$（一定带负号！），并用矩阵括号而非行列式竖线写 $J$，经 Python 验算第 1 步正确结果应为 $\Delta w_0 = (+0.004256,\ -0.029850)^T$、$w_1=(1.004256,\ -1.729850)^T$。
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互几何演示：圆 $x^2+y^2=4$ 与曲线 $y=1-e^x$ 的交点逼近</div>
+              <div class="lab-controls">
+                <button class="btn btn-sm btn-primary" id="p9-step">⚡ 下一步牛顿迭代</button>
+                <button class="btn btn-sm" id="p9-reset">重置到 w₀=(1, -1.7)</button>
+                <span id="p9-info" style="font-weight:700;color:var(--primary);">k=0: (1.000000, -1.700000)</span>
+              </div>
+            </div>
+            <canvas id="canvas-p9" class="viz-canvas"></canvas>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PROBLEM 10 ================= -->
+      <article class="problem-card" id="p10" data-pid="p10">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">第 8 章 · 常微分方程数值解</span>
+            <h2 class="card-title">题 10：欧拉法、改进欧拉法与四阶龙格-库塔法 (RK4)</h2>
+          </div>
+          <div class="mastery-group" data-pid="p10"></div>
+        </div>
+        <div class="card-body">
+          <div class="problem-box">
+            <div class="problem-label">原题（PPT 第 31–34 页压轴大题）</div>
+            求解以下常微分方程初值问题在区间 $[0, 1]$ 上的数值解（取步长 $h = 0.1$），并与精确解对比：
+            $$\begin{cases} y' = y - \dfrac{2x}{y}, & x \in [0, 1] \\ y(0) = 1 \end{cases}$$
+          </div>
+
+          <div class="solution-toggle-bar">
+            <div class="solution-heading">📝 完整分步解答（一题三解 + 精确解对比）</div>
+            <button class="btn btn-sm toggle-sol-btn">折叠解析</button>
+          </div>
+          <div class="solution-content">
+            <ol class="step-list">
+              <li class="step-item"><span class="step-num">1</span>
+                <strong>精确解析解（供校验）：</strong>令 $z = y^2$，则 $z' = 2yy' = 2y^2 - 4x = 2z - 4x$，配 $z(0)=1$ 解得 $z = 1+2x$，即精确解为 $y(x) = \sqrt{1+2x}$。
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
+                <strong>① 显式欧拉法（局部截断误差 $O(h^2)$，整体 1 阶精度）：</strong>
+                $$y_{n+1} = y_n + h\left(y_n - \frac{2x_n}{y_n}\right)$$
+                前 3 步手算示范（$h=0.1$）：
+                <ul>
+                  <li>$x_0=0, y_0=1 \implies y_1 = 1 + 0.1(1 - 0) = 1.100000$；</li>
+                  <li>$x_1=0.1, y_1=1.1 \implies y_2 = 1.1 + 0.1\left(1.1 - \frac{0.2}{1.1}\right) = 1.1 + 0.091818 = 1.191818$；</li>
+                  <li>$x_2=0.2, y_2=1.191818 \implies y_3 = 1.191818 + 0.1\left(1.191818 - \frac{0.4}{1.191818}\right) = 1.277438$。</li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">3</span>
+                <strong>② 改进欧拉法（同步课件 P30/P33 两种等价写法，2 阶精度）：</strong>
+                <ul>
+                  <li><strong>斜率线性组合写法（课件 P33 主推形式）：</strong>
+                    $$y_{n+1} = y_n + \frac{1}{2}h(K_1 + K_2), \quad \text{其中 } K_1 = f(x_n, y_n),\quad K_2 = f(x_n + h,\ y_n + h K_1)$$
+                  </li>
+                  <li><strong>等价预测-校正写法：</strong>
+                    $y_p = y_n + h f(x_n, y_n)$，$y_c = y_n + h f(x_{n+1}, y_p)$，$y_{n+1} = \dfrac{1}{2}(y_p + y_c)$。
+                  </li>
+                </ul>
+                第 1 步示范（$x_0=0 \to x_1=0.1$）：
+                $K_1 = f(0,1)=1$，$y_p = 1 + 0.1\times 1 = 1.1$，$K_2 = f(0.1, 1.1) = 1.1 - \frac{0.2}{1.1} = 0.918182$，故 $y_1 = 1 + 0.05(1 + 0.918182) = 1.095909 \approx 1.0959$（与课件 P33 表格 4 位小数完全一致！）。
+              </li>
+              <li class="step-item"><span class="step-num">4</span>
+                <strong>完整 $[0,1]$ 数值解与误差对比表（$h = 0.1$）：</strong>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>$x_n$</th><th>精确解 $\sqrt{1+2x}$</th><th>欧拉法 $y_n$</th><th>欧拉误差</th><th>改进欧拉法</th><th>改进欧拉误差</th><th>四阶 RK4</th><th>RK4 误差</th></tr>
+                    </thead>
+                    <tbody id="p10-static-table"></tbody>
+                  </table>
+                </div>
+              </li>
+            </ol>
+            <div class="answer-banner">
+              <strong>精度总结（在 $x=1.0$ 处）：</strong>精确解 $\sqrt{3} \approx 1.732051$；欧拉法 $1.784771$（误差 $5.27\times 10^{-2}$）；改进欧拉法 $1.737867$（误差 $5.82\times 10^{-3}$）；RK4 $1.732056$（误差仅 $5.56\times 10^{-6}$！）。
+            </div>
+            <div class="pitfall-box">
+              <div class="pitfall-title">⚠️ 改进欧拉法最易写错的细节</div>
+              算校正值 $y_c = y_n + h f(x_{n+1}, y_p)$ 时，注意 $f$ 里面代入的是<strong>下一步的自变量 $x_{n+1}$</strong> 和预测值 $y_p$，而且前面加的依然是 $y_n$（不是 $y_p$）！
+            </div>
+          </div>
+
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div class="lab-title">🧪 交互实验：调节步长 $h$，实时对比三种 ODE 数值解法</div>
+              <div class="lab-controls">
+                <label>步长 $h$：
+                  <select id="p10-h">
+                    <option value="0.2">h = 0.2（5 步）</option>
+                    <option value="0.1" selected>h = 0.1（10 步 · PPT 同款）</option>
+                    <option value="0.05">h = 0.05（20 步）</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <canvas id="canvas-p10" class="viz-canvas"></canvas>
+            <div class="lab-grid">
+              <div class="metric-card"><div class="metric-label">终点 $x=1$ 欧拉最大误差</div><div class="metric-val bad" id="p10-ee">0.052720</div></div>
+              <div class="metric-card"><div class="metric-label">终点 $x=1$ 改进欧拉误差</div><div class="metric-val" id="p10-eie">0.005817</div></div>
+              <div class="metric-card"><div class="metric-label">终点 $x=1$ RK4 误差</div><div class="metric-val ok" id="p10-erk">5.56e-6</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= CHEAT SHEET ================= -->
+      <section class="problem-card" id="cheatsheet">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge" style="background:var(--accent-soft);color:var(--accent);">考前 5 分钟速记</span>
+            <h2 class="card-title">📌 期末必背核心公式速查卡</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="cheat-grid">
+            <div class="cheat-card">
+              <h4>1. 第 1 章 · 有效数字与函数误差</h4>
+              <p>绝对误差限：$|x - x^*| \le \frac{1}{2}\times 10^{m-n+1}$</p>
+              <p>有效数字 $\to$ 相对误差限：$\varepsilon_r^* \le \frac{1}{2 a_1}\times 10^{-(n-1)}$</p>
+              <p>相对误差限 $\to$ 有效数字：$\varepsilon_r^* \le \frac{1}{2(a_1+1)}\times 10^{-(n-1)}$</p>
+              <p>一元函数误差限：$\varepsilon(f(x^*)) \approx |f'(x^*)|\varepsilon(x^*)$</p>
+            </div>
+            <div class="cheat-card">
+              <h4>2. 第 2 章 · 插值公式与三次样条</h4>
+              <p>Lagrange 基函数：$l_k(x) = \prod_{j\neq k} \frac{x-x_j}{x_k-x_j}$，余项 $R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\omega_{n+1}(x)$</p>
+              <p>Newton 插值：$N_n(x) = \sum_{k=0}^n f[x_0,\dots,x_k]\prod_{j=0}^{k-1}(x-x_j)$</p>
+              <p>三次样条：$S(x)\in C^2[a,b]$，自然边界条件为 $S''(x_0)=S''(x_n)=0$</p>
+            </div>
+            <div class="cheat-card">
+              <h4>3. 第 2 章 · 最小二乘法方程组</h4>
+              <p>二次拟合：$\sum (a_0+a_1x_i+a_2x_i^2-y_i)^2 \to \min$</p>
+              <p>矩阵第 $(r,c)$ 项为 $\sum x_i^{r+c}$，右端第 $r$ 项为 $\sum x_i^r y_i$（$r,c=0,1,2$）。对称节点奇次幂和全为 $0$！</p>
+            </div>
+            <div class="cheat-card">
+              <h4>4. 第 4 章 · 数值积分与自动选步长</h4>
+              <p>复化梯形：$R_T = -\frac{b-a}{12}h^2 f''(\eta)$，$h=\frac{b-a}{n}$</p>
+              <p>复化辛普森：$R_S = -\frac{b-a}{180}h^4 f^{(4)}(\eta)$（$h=\frac{b-a}{2m}$），或 $-\frac{b-a}{2880}H^4 f^{(4)}(\eta)$（$H=\frac{b-a}{m}$）</p>
+              <p>事后误差估计：不断将步长分半，检验 $|T_{2n}-T_n|/3 \lt \varepsilon$</p>
+            </div>
+            <div class="cheat-card">
+              <h4>5. 第 5 &amp; 7 章 · LU 分解与非线性求根</h4>
+              <p>LU 唯一存在条件：$A$ 的所有顺序主子式均 $\neq 0$</p>
+              <p>二分法误差限：$|x^* - x_{k+1}| \le \frac{b-a}{2^{k+1}}$（不能求复根与偶重根）</p>
+              <p>方程组牛顿法：$J(w_k)\Delta w_k = -F(w_k)$，$w_{k+1}=w_k+\Delta w_k$</p>
+            </div>
+            <div class="cheat-card">
+              <h4>6. 第 8 章 · 常微分方程初值问题</h4>
+              <p>欧拉法：$y_{n+1} = y_n + h f(x_n, y_n)$（1 阶）</p>
+              <p>改进欧拉：$y_{n+1}=y_n+\frac{h}{2}(K_1+K_2)$，$K_1=f(x_n,y_n)$，$K_2=f(x_n+h,y_n+hK_1)$（2 阶）</p>
+              <p>经典 RK4：$y_{n+1}=y_n+\frac{h}{6}(K_1+2K_2+2K_3+K_4)$（4 阶）</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUICK QUIZ ================= -->
+      <section class="problem-card" id="quickquiz">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="chapter-badge">自我检测</span>
+            <h2 class="card-title">🎯 8 道课件原味高频易错快问快答</h2>
+          </div>
+          <button class="btn btn-sm" id="resetQuizBtn">重新作答</button>
+        </div>
+        <div class="card-body" id="quizContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ==================== 1. STATE & MASTERY TRACKER ====================
+    const PIDS = ['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10'];
+    const STORAGE_KEY = 'num_analysis_review_v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (!state.mastery) state.mastery = {};
+    let currentFilter = 'all';
+    let quizMode = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function renderMasteryControls() {
+      document.querySelectorAll('.mastery-group').forEach(grp => {
+        const pid = grp.dataset.pid;
+        const cur = state.mastery[pid] || 'none';
+        grp.innerHTML = `
+          <button class="mastery-btn ${cur==='none'?'sel-none':''}" data-val="none">未学</button>
+          <button class="mastery-btn ${cur==='review'?'sel-review':''}" data-val="review">需加强</button>
+          <button class="mastery-btn ${cur==='mastered'?'sel-mastered':''}" data-val="mastered">已掌握 ✓</button>
+        `;
+        grp.querySelectorAll('.mastery-btn').forEach(btn => {
+          btn.onclick = () => {
+            state.mastery[pid] = btn.dataset.val;
+            saveState();
+            renderMasteryControls();
+            applyFilter();
+          };
+        });
+      });
+
+      let masteredCount = 0;
+      PIDS.forEach(pid => {
+        const st = state.mastery[pid] || 'none';
+        if (st === 'mastered') masteredCount++;
+        const dot = document.getElementById('dot-' + pid);
+        if (dot) {
+          dot.className = 'status-dot' + (st === 'mastered' ? ' mastered' : st === 'review' ? ' review' : '');
+        }
+      });
+      document.getElementById('progressText').textContent = `${masteredCount} / ${PIDS.length}`;
+      document.getElementById('progressFill').style.width = `${(masteredCount / PIDS.length) * 100}%`;
+    }
+
+    function applyFilter() {
+      document.querySelectorAll('.problem-card[data-pid]').forEach(card => {
+        const st = state.mastery[card.dataset.pid] || 'none';
+        let show = true;
+        if (currentFilter === 'unmastered') show = st !== 'mastered';
+        else if (currentFilter === 'review') show = st === 'review';
+        card.classList.toggle('hidden-by-filter', !show);
+      });
+    }
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        applyFilter();
+      };
+    });
+
+    // Quiz / Self-test Mode
+    const quizModeBtn = document.getElementById('quizModeBtn');
+    quizModeBtn.onclick = () => {
+      quizMode = !quizMode;
+      quizModeBtn.classList.toggle('active', quizMode);
+      quizModeBtn.textContent = quizMode ? '🧠 背题/自测模式：开（点击展开）' : '🧠 背题/自测模式：关';
+      document.querySelectorAll('.solution-content').forEach(el => {
+        el.classList.toggle('collapsed', quizMode);
+      });
+      document.querySelectorAll('.toggle-sol-btn').forEach(btn => {
+        btn.textContent = quizMode ? '查看解析' : '折叠解析';
+      });
+    };
+
+    document.querySelectorAll('.toggle-sol-btn').forEach(btn => {
+      btn.onclick = () => {
+        const content = btn.closest('.card-body').querySelector('.solution-content');
+        const collapsed = content.classList.toggle('collapsed');
+        btn.textContent = collapsed ? '查看解析' : '折叠解析';
+      };
+    });
+
+    // Theme toggle
+    const themeBtn = document.getElementById('themeToggle');
+    if (state.dark) {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '☀️ 浅色模式';
+    }
+    themeBtn.onclick = () => {
+      const isDark = document.body.classList.toggle('dark');
+      state.dark = isDark;
+      saveState();
+      themeBtn.textContent = isDark ? '☀️ 浅色模式' : '🌙 深色模式';
+      redrawAllCanvases();
+    };
+
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menuToggle').onclick = () => sidebar.classList.toggle('open');
+    document.querySelectorAll('.nav-item').forEach(a => {
+      a.onclick = () => sidebar.classList.remove('open');
+    });
+
+    // ==================== 2. CANVAS HELPERS ====================
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width || 680;
+      const h = rect.height || 290;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function themeColors() {
+      const dark = document.body.classList.contains('dark');
+      return {
+        bg: dark ? '#111827' : '#ffffff',
+        grid: dark ? '#263244' : '#e8eef7',
+        axis: dark ? '#64748b' : '#94a3b8',
+        text: dark ? '#cbd5e1' : '#334155',
+        blue: dark ? '#60a5fa' : '#2563eb',
+        purple: dark ? '#a78bfa' : '#7c3aed',
+        green: dark ? '#34d399' : '#059669',
+        orange: dark ? '#fbbf24' : '#d97706',
+        red: dark ? '#f87171' : '#dc2626',
+      };
+    }
+
+    // ==================== 3. LAB 1: EFFECTIVE DIGITS ====================
+    function updateLab1() {
+      const num = parseFloat(document.getElementById('p1-target').value);
+      const n = parseInt(document.getElementById('p1-n').value);
+      document.getElementById('p1-n-lbl').textContent = n;
+      const exact = Math.sqrt(num);
+      const approx = parseFloat(exact.toPrecision(n));
+      const a1 = parseInt(exact.toString().replace('.', '').replace(/^0+/, '')[0]);
+      const bound = (1 / (2 * a1)) * Math.pow(10, -(n - 1));
+      const realErr = Math.abs(exact - approx) / exact;
+
+      document.getElementById('p1-approx').textContent = exact.toPrecision(n);
+      document.getElementById('p1-bound').textContent = (bound * 100).toPrecision(3) + '%';
+      document.getElementById('p1-real').textContent = (realErr * 100).toPrecision(3) + '%';
+      const passEl = document.getElementById('p1-pass');
+      if (bound < 0.001) {
+        passEl.textContent = '✅ 满足 (< 0.1%)';
+        passEl.className = 'metric-val ok';
+      } else {
+        passEl.textContent = '❌ 未满足 (≥ 0.1%)';
+        passEl.className = 'metric-val bad';
+      }
+    }
+    document.getElementById('p1-target').onchange = updateLab1;
+    document.getElementById('p1-n').oninput = updateLab1;
+
+    // ==================== 4. LAB 2: LAGRANGE INTERPOLATION ====================
+    function drawLab2() {
+      const xVal = parseFloat(document.getElementById('p2-x').value);
+      document.getElementById('p2-x-lbl').textContent = xVal;
+
+      const exact = Math.sqrt(xVal);
+      // Linear on [100,121] or [121,144]
+      let L1;
+      if (xVal <= 121) L1 = 10 * (xVal - 121) / (100 - 121) + 11 * (xVal - 100) / (121 - 100);
+      else L1 = 11 * (xVal - 144) / (121 - 144) + 12 * (xVal - 121) / (144 - 121);
+
+      const l0 = ((xVal - 121) * (xVal - 144)) / ((100 - 121) * (100 - 144));
+      const l1 = ((xVal - 100) * (xVal - 144)) / ((121 - 100) * (121 - 144));
+      const l2 = ((xVal - 100) * (xVal - 121)) / ((144 - 100) * (144 - 121));
+      const L2 = 10 * l0 + 11 * l1 + 12 * l2;
+      const err2 = Math.abs(exact - L2);
+      const bound2 = (3 / 48) * Math.pow(100, -2.5) * Math.abs((xVal - 100) * (xVal - 121) * (xVal - 144));
+
+      document.getElementById('p2-exact').textContent = exact.toFixed(6);
+      document.getElementById('p2-l1').textContent = L1.toFixed(6);
+      document.getElementById('p2-l2').textContent = L2.toFixed(6);
+      document.getElementById('p2-err').textContent = `${err2.toFixed(6)} / ${bound2.toFixed(6)}`;
+
+      const { ctx, w, h } = setupCanvas('canvas-p2');
+      const C = themeColors();
+      const pad = { l: 55, r: 24, t: 28, b: 36 };
+      const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+
+      // Plot magnified error curve: f(x) - L1(x) and f(x) - L2(x) so differences are visually obvious!
+      const xMin = 100, xMax = 144;
+      const yMin = -0.004, yMax = 0.015;
+      const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toY = y => pad.t + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+
+      // Grid
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+      for (let gx = 100; gx <= 144; gx += 4) {
+        const px = toX(gx); ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + plotH); ctx.stroke();
+      }
+      [0, 0.005, 0.010, 0.014].forEach(gy => {
+        const py = toY(gy); ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + plotW, py); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(gy.toFixed(3), pad.l - 6, py + 4);
+      });
+
+      // Zero line
+      ctx.strokeStyle = C.axis; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(pad.l + plotW, toY(0)); ctx.stroke();
+
+      // Linear error curve (f - L1)
+      ctx.strokeStyle = C.orange; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = xMin + (xMax - xMin) * i / 200;
+        const fx = Math.sqrt(x);
+        const lx = x <= 121 ? 10*(x-121)/(-21)+11*(x-100)/21 : 11*(x-144)/(-23)+12*(x-121)/23;
+        const px = toX(x), py = toY(fx - lx);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Quadratic error curve (f - L2)
+      ctx.strokeStyle = C.green; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = xMin + (xMax - xMin) * i / 200;
+        const fx = Math.sqrt(x);
+        const qx = 10*((x-121)*(x-144))/((-21)*(-44)) + 11*((x-100)*(x-144))/(21*(-23)) + 12*((x-100)*(x-121))/(44*23);
+        const px = toX(x), py = toY(fx - qx);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Vertical marker at xVal
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = C.blue; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(toX(xVal), pad.t); ctx.lineTo(toX(xVal), pad.t + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Nodes
+      [100, 121, 144].forEach(nx => {
+        ctx.fillStyle = C.blue;
+        ctx.beginPath(); ctx.arc(toX(nx), toY(0), 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = C.text; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('x=' + nx, toX(nx), pad.t + plotH + 18);
+      });
+
+      // Highlight dots at xVal
+      ctx.fillStyle = C.orange; ctx.beginPath(); ctx.arc(toX(xVal), toY(exact - L1), 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = C.green; ctx.beginPath(); ctx.arc(toX(xVal), toY(exact - L2), 5, 0, Math.PI*2); ctx.fill();
+
+      // Legend
+      ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = C.text; ctx.fillText('插值误差放大图 R(x) = √x - L(x)：', pad.l + 8, 18);
+      ctx.fillStyle = C.orange; ctx.fillText('● 线性误差 R₁(x)', pad.l + 225, 18);
+      ctx.fillStyle = C.green; ctx.fillText('● 抛物误差 R₂(x)', pad.l + 345, 18);
+    }
+    document.getElementById('p2-x').oninput = drawLab2;
+
+    // ==================== 5. LAB 3: NEWTON DIVIDED DIFF ====================
+    const ddX = [1, 3, 4, 7];
+    const ddData = [
+      [0],
+      [2, 1],
+      [15, 13, 4],
+      [12, -1, -3.5, -1.25]
+    ];
+    document.querySelectorAll('#dd-interactive-table .dd-cell').forEach(cell => {
+      cell.onclick = () => {
+        const r = parseInt(cell.dataset.r), c = parseInt(cell.dataset.c);
+        document.querySelectorAll('#dd-interactive-table .dd-cell').forEach(td => td.classList.remove('dd-active', 'dd-parent'));
+        cell.classList.add('dd-active');
+        const disp = document.getElementById('p3-formula-display');
+        if (c === 0) {
+          disp.textContent = `零阶差商（原始节点值）：f(${ddX[r]}) = ${ddData[r][0]}`;
+        } else {
+          const p1 = document.querySelector(`#dd-interactive-table .dd-cell[data-r="${r}"][data-c="${c-1}"]`);
+          const p2 = document.querySelector(`#dd-interactive-table .dd-cell[data-r="${r-1}"][data-c="${c-1}"]`);
+          if (p1) p1.classList.add('dd-parent');
+          if (p2) p2.classList.add('dd-parent');
+          const v1 = ddData[r][c-1], v2 = ddData[r-1][c-1];
+          const xHi = ddX[r], xLo = ddX[r-c];
+          disp.textContent = `${c}阶差商 = (${v1} - (${v2})) / (${xHi} - ${xLo}) = ${(v1-v2)} / ${(xHi-xLo)} = ${ddData[r][c]}`;
+        }
+      };
+    });
+
+    function drawLab3() {
+      const { ctx, w, h } = setupCanvas('canvas-p3');
+      const C = themeColors();
+      const pad = { l: 48, r: 22, t: 24, b: 32 };
+      const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+      const xMin = 0.5, xMax = 7.5, yMin = -6, yMax = 24;
+      const toX = x => pad.l + ((x - xMin)/(xMax - xMin))*plotW;
+      const toY = y => pad.t + plotH - ((y - yMin)/(yMax - yMin))*plotH;
+
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+      for (let gx = 1; gx <= 7; gx++) {
+        ctx.beginPath(); ctx.moveTo(toX(gx), pad.t); ctx.lineTo(toX(gx), pad.t+plotH); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(gx, toX(gx), pad.t + plotH + 16);
+      }
+      [0, 10, 20].forEach(gy => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(gy)); ctx.lineTo(pad.l+plotW, toY(gy)); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.textAlign = 'right'; ctx.fillText(gy, pad.l - 6, toY(gy) + 4);
+      });
+
+      // Curve N3(x) = -1.25x^3 + 14x^2 - 38.75x + 26
+      ctx.strokeStyle = C.purple; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = xMin + (xMax - xMin)*i/200;
+        const y = (x-1) + 4*(x-1)*(x-3) - 1.25*(x-1)*(x-3)*(x-4);
+        i === 0 ? ctx.moveTo(toX(x), toY(y)) : ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // Points
+      [[1,0],[3,2],[4,15],[7,12]].forEach(([px, py]) => {
+        ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(toX(px), toY(py), 5.5, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = C.text; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`(${px}, ${py})`, toX(px) + 7, toY(py) - 6);
+      });
+    }
+
+    // ==================== 6. LAB 4: LEAST SQUARES ====================
+    const p4X = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1];
+    const p4Y = [-0.2209, 0.3295, 0.8826, 1.4392, 2.0003, 2.5645, 3.1334, 3.7601, 4.2836];
+    let p4Deg = 2;
+
+    function solveLinear(A, b) {
+      const n = b.length;
+      const M = A.map((r, i) => [...r, b[i]]);
+      for (let i = 0; i < n; i++) {
+        let maxR = i;
+        for (let k = i+1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[maxR][i])) maxR = k;
+        [M[i], M[maxR]] = [M[maxR], M[i]];
+        for (let k = i+1; k < n; k++) {
+          const f = M[k][i] / M[i][i];
+          for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+        }
+      }
+      const x = Array(n).fill(0);
+      for (let i = n-1; i >= 0; i--) {
+        let s = M[i][n];
+        for (let j = i+1; j < n; j++) s -= M[i][j]*x[j];
+        x[i] = s / M[i][i];
+      }
+      return x;
+    }
+
+    function fitPoly(xs, ys, deg) {
+      const m = deg + 1;
+      const A = Array.from({length: m}, () => Array(m).fill(0));
+      const b = Array(m).fill(0);
+      for (let r = 0; r < m; r++) {
+        for (let c = 0; c < m; c++) {
+          A[r][c] = xs.reduce((acc, x) => acc + Math.pow(x, r+c), 0);
+        }
+        b[r] = xs.reduce((acc, x, i) => acc + Math.pow(x, r)*ys[i], 0);
+      }
+      return solveLinear(A, b);
+    }
+
+    function drawLab4() {
+      const coeffs = fitPoly(p4X, p4Y, p4Deg);
+      const evalP = x => coeffs.reduce((s, c, i) => s + c * Math.pow(x, i), 0);
+      const sse = p4X.reduce((s, x, i) => s + Math.pow(evalP(x) - p4Y[i], 2), 0);
+
+      const terms = coeffs.map((c, i) => {
+        const val = Math.abs(c).toFixed(4);
+        const sign = i === 0 ? (c < 0 ? '-' : '') : (c < 0 ? ' - ' : ' + ');
+        const xpart = i === 0 ? '' : (i === 1 ? 'x' : `x^${i}`);
+        return sign + val + xpart;
+      }).join('');
+      document.getElementById('p4-poly').textContent = `P_${p4Deg}(x) = ` + terms;
+      document.getElementById('p4-sse').textContent = sse.toFixed(6);
+
+      const { ctx, w, h } = setupCanvas('canvas-p4');
+      const C = themeColors();
+      const pad = { l: 50, r: 24, t: 24, b: 34 };
+      const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+      const xMin = -1.15, xMax = 1.15, yMin = -0.6, yMax = 4.7;
+      const toX = x => pad.l + ((x - xMin)/(xMax - xMin))*plotW;
+      const toY = y => pad.t + plotH - ((y - yMin)/(yMax - yMin))*plotH;
+
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+      [-1, -0.5, 0, 0.5, 1].forEach(gx => {
+        ctx.beginPath(); ctx.moveTo(toX(gx), pad.t); ctx.lineTo(toX(gx), pad.t+plotH); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(gx, toX(gx), pad.t + plotH + 17);
+      });
+      [0, 1, 2, 3, 4].forEach(gy => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(gy)); ctx.lineTo(pad.l+plotW, toY(gy)); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.textAlign = 'right'; ctx.fillText(gy, pad.l - 6, toY(gy) + 4);
+      });
+
+      ctx.strokeStyle = C.blue; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const x = -1.05 + 2.1*i/160;
+        const y = evalP(x);
+        i === 0 ? ctx.moveTo(toX(x), toY(y)) : ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      p4X.forEach((x, i) => {
+        ctx.fillStyle = C.red;
+        ctx.beginPath(); ctx.arc(toX(x), toY(p4Y[i]), 4.8, 0, Math.PI*2); ctx.fill();
+      });
+    }
+    document.querySelectorAll('.p4-deg-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.p4-deg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        p4Deg = parseInt(btn.dataset.deg);
+        drawLab4();
+      };
+    });
+
+    // ==================== 7. LAB 5: ALGEBRAIC PRECISION ====================
+    function updateLab5() {
+      const k = parseInt(document.getElementById('p5-k').value);
+      document.getElementById('p5-k-lbl').textContent = k;
+      const exact = (Math.pow(1, k+1) - Math.pow(-1, k+1)) / (k+1);
+      const quad = (Math.pow(-1, k) + 4 * (k === 0 ? 1 : 0) + Math.pow(1, k)) / 3;
+      const err = Math.abs(exact - quad);
+      document.getElementById('p5-exact').textContent = exact.toFixed(6);
+      document.getElementById('p5-quad').textContent = quad.toFixed(6);
+      document.getElementById('p5-err').textContent = err.toFixed(6);
+      const res = document.getElementById('p5-res');
+      if (err < 1e-12) {
+        res.textContent = k === 3 ? '✅ 精确成立（k=3 白赚 1 次精度！）' : (k === 5 ? '✅ 奇函数对称抵消（但 k=4 已失效）' : '✅ 精确成立');
+        res.className = 'metric-val ok';
+      } else {
+        res.textContent = '❌ 不成立！故代数精度为 3';
+        res.className = 'metric-val bad';
+      }
+    }
+    document.getElementById('p5-k').oninput = updateLab5;
+
+    // ==================== 8. LAB 6: COMPOSITE QUADRATURE ====================
+    function updateLab6() {
+      const nT = parseInt(document.getElementById('p6-nt').value);
+      const nS = parseInt(document.getElementById('p6-ns').value);
+      document.getElementById('p6-nt-lbl').textContent = nT;
+      document.getElementById('p6-ns-lbl').textContent = nS;
+      const f = x => Math.exp(x*x);
+      // Trap
+      const hT = 1 / nT;
+      let sumT = 0.5*(f(0) + f(1));
+      for (let i = 1; i < nT; i++) sumT += f(i*hT);
+      const valT = hT * sumT;
+      const boundT = Math.E / (2 * nT * nT);
+      // Simpson (nS even)
+      const hS = 1 / nS;
+      let sumS = f(0) + f(1);
+      for (let i = 1; i < nS; i++) sumS += (i % 2 === 1 ? 4 : 2) * f(i*hS);
+      const valS = (hS / 3) * sumS;
+      const boundS = (76 * Math.E) / (180 * Math.pow(nS, 4));
+
+      const rtEl = document.getElementById('p6-rt');
+      rtEl.textContent = boundT.toExponential(3) + (boundT <= 0.5e-6 ? ' ✅' : ' ❌');
+      rtEl.className = 'metric-val ' + (boundT <= 0.5e-6 ? 'ok' : 'bad');
+      document.getElementById('p6-vt').textContent = valT.toFixed(8);
+
+      const rsEl = document.getElementById('p6-rs');
+      rsEl.textContent = boundS.toExponential(3) + (boundS <= 0.5e-6 ? ' ✅' : ' ❌');
+      rsEl.className = 'metric-val ' + (boundS <= 0.5e-6 ? 'ok' : 'bad');
+      document.getElementById('p6-vs').textContent = valS.toFixed(8);
+    }
+    document.getElementById('p6-nt').oninput = updateLab6;
+    document.getElementById('p6-ns').oninput = updateLab6;
+
+    // ==================== 9. LAB 7: LU STEPPER ====================
+    const matA = [[1,2,3],[2,5,2],[3,1,5]];
+    const luSteps = [
+      { desc: '初始状态：L 对角线设为 1，准备逐行算 U、逐列算 L', target: null, L: [[1,0,0],['?',1,0],['?','?',1]], U: [['?','?','?'],[0,'?','?'],[0,0,'?']] },
+      { desc: '步骤 1/8：第 1 行 U 直接等于 A 的第 1 行 → u₁₁=1, u₁₂=2, u₁₃=3', target: ['U',0,0], L: [[1,0,0],['?',1,0],['?','?',1]], U: [[1,2,3],[0,'?','?'],[0,0,'?']] },
+      { desc: '步骤 2/8：算第 1 列 L → l₂₁ = a₂₁ / u₁₁ = 2 / 1 = 2', target: ['L',1,0], L: [[1,0,0],[2,1,0],['?','?',1]], U: [[1,2,3],[0,'?','?'],[0,0,'?']] },
+      { desc: '步骤 3/8：算第 1 列 L → l₃₁ = a₃₁ / u₁₁ = 3 / 1 = 3', target: ['L',2,0], L: [[1,0,0],[2,1,0],[3,'?',1]], U: [[1,2,3],[0,'?','?'],[0,0,'?']] },
+      { desc: '步骤 4/8：算第 2 行 U → u₂₂ = a₂₂ - l₂₁·u₁₂ = 5 - 2×2 = 1', target: ['U',1,1], L: [[1,0,0],[2,1,0],[3,'?',1]], U: [[1,2,3],[0,1,'?'],[0,0,'?']] },
+      { desc: '步骤 5/8：算第 2 行 U → u₂₃ = a₂₃ - l₂₁·u₁₃ = 2 - 2×3 = -4', target: ['U',1,2], L: [[1,0,0],[2,1,0],[3,'?',1]], U: [[1,2,3],[0,1,-4],[0,0,'?']] },
+      { desc: '步骤 6/8：算第 2 列 L → l₃₂ = (a₃₂ - l₃₁·u₁₂) / u₂₂ = (1 - 3×2)/1 = -5', target: ['L',2,1], L: [[1,0,0],[2,1,0],[3,-5,1]], U: [[1,2,3],[0,1,-4],[0,0,'?']] },
+      { desc: '步骤 7/8：算第 3 行 U → u₃₃ = a₃₃ - l₃₁·u₁₃ - l₃₂·u₂₃ = 5 - 9 - 20 = -24', target: ['U',2,2], L: [[1,0,0],[2,1,0],[3,-5,1]], U: [[1,2,3],[0,1,-4],[0,0,-24]] },
+      { desc: '步骤 8/8：分解完成！再解 Ly=b 得 y=(14,-10,-72)ᵀ，解 Ux=y 得 x=(1,2,3)ᵀ ✅', target: null, L: [[1,0,0],[2,1,0],[3,-5,1]], U: [[1,2,3],[0,1,-4],[0,0,-24]] },
+    ];
+    let luIdx = 0;
+    function renderLU() {
+      const s = luSteps[luIdx];
+      document.getElementById('lu-desc').textContent = s.desc;
+      const fillMat = (elId, mat, tag) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            const div = document.createElement('div');
+            div.className = 'mat-cell';
+            div.textContent = mat[r][c];
+            if (s.target && s.target[0] === tag && s.target[1] === r && s.target[2] === c) div.classList.add('cur');
+            else if (tag === 'U' && luIdx === 1 && r === 0) div.classList.add('cur');
+            else if (tag !== 'A' && mat[r][c] !== '?' && mat[r][c] !== 0) div.classList.add('done');
+            el.appendChild(div);
+          }
+        }
+      };
+      fillMat('mat-A', matA, 'A');
+      fillMat('mat-L', s.L, 'L');
+      fillMat('mat-U', s.U, 'U');
+    }
+    document.getElementById('lu-next').onclick = () => { if (luIdx < luSteps.length - 1) { luIdx++; renderLU(); } };
+    document.getElementById('lu-prev').onclick = () => { if (luIdx > 0) { luIdx--; renderLU(); } };
+    document.getElementById('lu-reset').onclick = () => { luIdx = 0; renderLU(); };
+
+    // ==================== 10. LAB 8: BISECTION ====================
+    let biA = 1.5, biB = 2.0, biN = 0;
+    const f8 = x => Math.sin(x) - (x/2)*(x/2);
+    function drawLab8() {
+      const { ctx, w, h } = setupCanvas('canvas-p8');
+      const C = themeColors();
+      const pad = { l: 50, r: 24, t: 24, b: 34 };
+      const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+      const xMin = 1.45, xMax = 2.05, yMin = -0.15, yMax = 0.48;
+      const toX = x => pad.l + ((x - xMin)/(xMax - xMin))*plotW;
+      const toY = y => pad.t + plotH - ((y - yMin)/(yMax - yMin))*plotH;
+
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+
+      // Active interval shading
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+      ctx.fillRect(toX(biA), pad.t, toX(biB) - toX(biA), plotH);
+
+      // Axes & Grid
+      ctx.strokeStyle = C.axis; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(pad.l+plotW, toY(0)); ctx.stroke();
+
+      [1.5, 1.6, 1.7, 1.8, 1.9, 2.0].forEach(gx => {
+        ctx.fillStyle = C.text; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(gx.toFixed(1), toX(gx), pad.t + plotH + 17);
+      });
+
+      // Curve
+      ctx.strokeStyle = C.blue; ctx.lineWidth = 2.6; ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = xMin + (xMax - xMin)*i/200;
+        const y = f8(x);
+        i === 0 ? ctx.moveTo(toX(x), toY(y)) : ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // True root marker
+      const trueRoot = 1.9337537628;
+      ctx.fillStyle = C.green; ctx.beginPath(); ctx.arc(toX(trueRoot), toY(0), 5, 0, Math.PI*2); ctx.fill();
+
+      // Current midpoint
+      const mid = (biA + biB) / 2;
+      ctx.setLineDash([4,4]); ctx.strokeStyle = C.red; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(toX(mid), pad.t); ctx.lineTo(toX(mid), pad.t+plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(toX(mid), toY(f8(mid)), 5, 0, Math.PI*2); ctx.fill();
+
+      document.getElementById('bisect-info').textContent =
+        `步数 n=${biN}，区间 (${biA.toFixed(6)}, ${biB.toFixed(6)})，中点=${mid.toFixed(6)}，误差限≤${((biB-biA)/2).toFixed(6)}`;
+    }
+    document.getElementById('bisect-step').onclick = () => {
+      if (biN >= 10) return;
+      const mid = (biA + biB) / 2;
+      if (f8(mid) > 0) biA = mid; else biB = mid;
+      biN++;
+      drawLab8();
+    };
+    document.getElementById('bisect-reset').onclick = () => { biA = 1.5; biB = 2.0; biN = 0; drawLab8(); };
+
+    // ==================== 11. LAB 9: 2D NEWTON SYSTEM ====================
+    let p9History = [[1.0, -1.7]];
+    function drawLab9() {
+      const { ctx, w, h } = setupCanvas('canvas-p9');
+      const C = themeColors();
+      const pad = { l: 52, r: 24, t: 24, b: 34 };
+      const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+      // Zoomed view around intersection (1.004, -1.730)
+      const xMin = 0.85, xMax = 1.15, yMin = -1.92, yMax = -1.55;
+      const toX = x => pad.l + ((x - xMin)/(xMax - xMin))*plotW;
+      const toY = y => pad.t + plotH - ((y - yMin)/(yMax - yMin))*plotH;
+
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+      [0.9, 0.95, 1.0, 1.05, 1.1].forEach(gx => {
+        ctx.beginPath(); ctx.moveTo(toX(gx), pad.t); ctx.lineTo(toX(gx), pad.t+plotH); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(gx.toFixed(2), toX(gx), pad.t+plotH+17);
+      });
+      [-1.9, -1.8, -1.7, -1.6].forEach(gy => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(gy)); ctx.lineTo(pad.l+plotW, toY(gy)); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.textAlign = 'right'; ctx.fillText(gy.toFixed(1), pad.l-6, toY(gy)+4);
+      });
+
+      // Curve 1: y = -sqrt(4 - x^2)
+      ctx.strokeStyle = C.blue; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 150; i++) {
+        const x = xMin + (xMax-xMin)*i/150;
+        const y = -Math.sqrt(4 - x*x);
+        i === 0 ? ctx.moveTo(toX(x), toY(y)) : ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // Curve 2: y = 1 - e^x
+      ctx.strokeStyle = C.orange; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 150; i++) {
+        const x = xMin + (xMax-xMin)*i/150;
+        const y = 1 - Math.exp(x);
+        i === 0 ? ctx.moveTo(toX(x), toY(y)) : ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+
+      // Path
+      ctx.strokeStyle = C.red; ctx.lineWidth = 2; ctx.setLineDash([4,3]);
+      ctx.beginPath();
+      p9History.forEach(([x,y], idx) => idx===0 ? ctx.moveTo(toX(x), toY(y)) : ctx.lineTo(toX(x), toY(y)));
+      ctx.stroke(); ctx.setLineDash([]);
+
+      p9History.forEach(([x,y], idx) => {
+        ctx.fillStyle = idx === p9History.length - 1 ? C.green : C.red;
+        ctx.beginPath(); ctx.arc(toX(x), toY(y), idx===p9History.length-1 ? 6 : 4.5, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = C.text; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`w${idx}`, toX(x)+8, toY(y)+(idx===0?-6:12));
+      });
+
+      ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = C.blue; ctx.fillText('● 圆：x²+y²=4', pad.l+10, 18);
+      ctx.fillStyle = C.orange; ctx.fillText('● 指数曲线：y=1-eˣ', pad.l+125, 18);
+
+      const last = p9History[p9History.length-1];
+      document.getElementById('p9-info').textContent = `k=${p9History.length-1}: (${last[0].toFixed(6)}, ${last[1].toFixed(6)})`;
+    }
+    document.getElementById('p9-step').onclick = () => {
+      if (p9History.length >= 5) return;
+      const [x, y] = p9History[p9History.length - 1];
+      const f = 4 - x*x - y*y, g = 1 - Math.exp(x) - y;
+      const J = [[-2*x, -2*y], [-Math.exp(x), -1]];
+      const det = J[0][0]*J[1][1] - J[0][1]*J[1][0];
+      const dx = ((-f)*J[1][1] - J[0][1]*(-g)) / det;
+      const dy = (J[0][0]*(-g) - (-f)*J[1][0]) / det;
+      p9History.push([x + dx, y + dy]);
+      drawLab9();
+    };
+    document.getElementById('p9-reset').onclick = () => { p9History = [[1.0, -1.7]]; drawLab9(); };
+
+    // ==================== 12. LAB 10: ODE SOLVERS ====================
+    function solveODE(h) {
+      const f = (x, y) => y - 2*x/y;
+      const steps = Math.round(1 / h);
+      const xs = [0], ex = [1], eu = [1], ie = [1], rk = [1];
+      for (let i = 0; i < steps; i++) {
+        const x = i * h;
+        const xn = (i + 1) * h;
+        xs.push(xn);
+        ex.push(Math.sqrt(1 + 2 * xn));
+        // Euler
+        eu.push(eu[i] + h * f(x, eu[i]));
+        // Improved Euler
+        const yp = ie[i] + h * f(x, ie[i]);
+        const yc = ie[i] + h * f(xn, yp);
+        ie.push(0.5 * (yp + yc));
+        // RK4
+        const y = rk[i];
+        const k1 = f(x, y);
+        const k2 = f(x + h/2, y + h*k1/2);
+        const k3 = f(x + h/2, y + h*k2/2);
+        const k4 = f(x + h, y + h*k3);
+        rk.push(y + (h/6)*(k1 + 2*k2 + 2*k3 + k4));
+      }
+      return { xs, ex, eu, ie, rk };
+    }
+
+    function populateP10StaticTable() {
+      const d = solveODE(0.1);
+      const tbody = document.getElementById('p10-static-table');
+      tbody.innerHTML = d.xs.map((x, i) => `
+        <tr ${i===d.xs.length-1 ? 'class="highlight-row"' : ''}>
+          <td>${x.toFixed(1)}</td>
+          <td>${d.ex[i].toFixed(6)}</td>
+          <td>${d.eu[i].toFixed(6)}</td>
+          <td>${Math.abs(d.ex[i]-d.eu[i]).toFixed(6)}</td>
+          <td>${d.ie[i].toFixed(6)}</td>
+          <td>${Math.abs(d.ex[i]-d.ie[i]).toFixed(6)}</td>
+          <td>${d.rk[i].toFixed(6)}</td>
+          <td>${Math.abs(d.ex[i]-d.rk[i]).toExponential(2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function drawLab10() {
+      const hStep = parseFloat(document.getElementById('p10-h').value);
+      const d = solveODE(hStep);
+      const last = d.xs.length - 1;
+      document.getElementById('p10-ee').textContent = Math.abs(d.ex[last] - d.eu[last]).toFixed(6);
+      document.getElementById('p10-eie').textContent = Math.abs(d.ex[last] - d.ie[last]).toFixed(6);
+      document.getElementById('p10-erk').textContent = Math.abs(d.ex[last] - d.rk[last]).toExponential(2);
+
+      const { ctx, w, h } = setupCanvas('canvas-p10');
+      const C = themeColors();
+      const pad = { l: 50, r: 24, t: 28, b: 34 };
+      const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+      const xMin = 0, xMax = 1.0, yMin = 0.95, yMax = 1.9;
+      const toX = x => pad.l + ((x - xMin)/(xMax - xMin))*plotW;
+      const toY = y => pad.t + plotH - ((y - yMin)/(yMax - yMin))*plotH;
+
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+      [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(gx => {
+        ctx.beginPath(); ctx.moveTo(toX(gx), pad.t); ctx.lineTo(toX(gx), pad.t+plotH); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(gx.toFixed(1), toX(gx), pad.t+plotH+17);
+      });
+      [1.0, 1.2, 1.4, 1.6, 1.8].forEach(gy => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(gy)); ctx.lineTo(pad.l+plotW, toY(gy)); ctx.stroke();
+        ctx.fillStyle = C.text; ctx.textAlign = 'right'; ctx.fillText(gy.toFixed(1), pad.l-6, toY(gy)+4);
+      });
+
+      const drawSeries = (arr, color, width, dash=[]) => {
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+        ctx.beginPath();
+        d.xs.forEach((x, i) => i===0 ? ctx.moveTo(toX(x), toY(arr[i])) : ctx.lineTo(toX(x), toY(arr[i])));
+        ctx.stroke(); ctx.setLineDash([]);
+      };
+      drawSeries(d.ex, C.green, 3);
+      drawSeries(d.eu, C.red, 2.2, [5,3]);
+      drawSeries(d.ie, C.orange, 2.2);
+      drawSeries(d.rk, C.blue, 2, [2,2]);
+
+      ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = C.green; ctx.fillText('— 精确解 √(1+2x)', pad.l+8, 18);
+      ctx.fillStyle = C.red; ctx.fillText('-- 欧拉法', pad.l+135, 18);
+      ctx.fillStyle = C.orange; ctx.fillText('— 改进欧拉法', pad.l+215, 18);
+      ctx.fillStyle = C.blue; ctx.fillText('··· RK4（几乎重合精确解）', pad.l+315, 18);
+    }
+    document.getElementById('p10-h').onchange = drawLab10;
+
+    // ==================== 13. QUICK QUIZ ====================
+    const quizData = [
+      {
+        q: '1. 求积公式 ∫₋₁¹ f(x)dx ≈ [f(-1) + 4f(0) + f(1)] / 3 的代数精度是多少？',
+        opts: ['2 次（因为有 3 个待定系数）', '3 次（对 x³ 仍精确，对 x⁴ 不成立）', '4 次', '1 次'],
+        ans: 1,
+        exp: '正确！这是 Simpson 公式，由于对称性，对 f(x)=x³ 也精确成立，直到 f(x)=x⁴ 才不成立，因此代数精度为 3。'
+      },
+      {
+        q: '2. 计算复化辛普森公式截断误差时，若把 [a,b] 分成 n 个大等份（步长 H=(b-a)/n，每段再取中点），误差分母是？',
+        opts: ['12', '180', '2880', '720'],
+        ans: 2,
+        exp: '正确！按大步长 H=(b-a)/n 时分母是 2880；按小步长 h=(b-a)/(2n) 时分母是 180（因为 180 × 2⁴ = 2880）。'
+      },
+      {
+        q: '3. 在 Doolittle 直接三角分解 A = LU 中，下列说法正确的是？',
+        opts: ['U 的主对角线全为 1', 'L 的主对角线全为 1，先算第 r 行 U 再算第 r 列 L', 'L 和 U 的主对角线都全为 1', '必须先求矩阵 A 的逆'],
+        ans: 1,
+        exp: '正确！Doolittle 分解是“L 为单位下三角矩阵”，计算顺序永远是“算一行 U，算一列 L”。'
+      },
+      {
+        q: '4. 二元非线性方程组牛顿迭代法中，每一步求解的线性方程组是？',
+        opts: ['J(wₖ) Δwₖ = F(wₖ)', 'J(wₖ) Δwₖ = -F(wₖ)', 'F(wₖ) Δwₖ = -J(wₖ)', 'J(wₖ) wₖ₊₁ = -F(wₖ)'],
+        ans: 1,
+        exp: '正确！千万不要漏掉右端项的负号 -F(wₖ)，求得增量 Δwₖ 后更新 wₖ₊₁ = wₖ + Δwₖ。'
+      },
+      {
+        q: '5. 改进欧拉法的局部截断误差与整体精度阶数分别是？',
+        opts: ['O(h²) 与 1 阶', 'O(h³) 与 2 阶', 'O(h⁴) 与 3 阶', 'O(h⁵) 与 4 阶'],
+        ans: 1,
+        exp: '正确！显式欧拉是 1 阶（局部 O(h²)），改进欧拉是 2 阶（局部 O(h³)），经典 RK4 是 4 阶（局部 O(h⁵)）。'
+      },
+      {
+        q: '6. 【第 1 章课件原题】重力加速度写成 9.80 m/s² 和 0.00980 km/s²，它们的有效数字位数分别是？',
+        opts: ['3 位和 5 位', '2 位和 3 位', '都是 3 位（有效数字与单位和小数点位置无关）', '都是 2 位'],
+        ans: 2,
+        exp: '正确！从第一位非零数字 9 到末位 0 均为 3 位有效数字，前导零不算有效数字。'
+      },
+      {
+        q: '7. 【第 5 章课件定理】矩阵 A 的 Doolittle LU 分解唯一存在的充分条件是？',
+        opts: ['A 对称正定', 'A 的所有顺序主子式均不为 0', 'A 的行列式大于 0', 'A 严格对角占优'],
+        ans: 1,
+        exp: '正确！只要所有顺序主子式非零，A 的 LU 分解就唯一存在（Cholesky 平方根法才要求对称正定）。'
+      },
+      {
+        q: '8. 【第 7 章课件原话】关于二分法求根的局限性，以下说法正确的是？',
+        opts: ['要求 f(x) 必须二阶可导', '无法求复根及偶重根，且收敛速度较慢', '收敛速度是二阶的', '初值选不好会发散'],
+        ans: 1,
+        exp: '正确！二分法只要求连续且两端异号，必收敛但只是线性收敛，且无法求复根和函数不变号的偶重根。'
+      }
+    ];
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `
+          <div style="font-weight:700;">${item.q}</div>
+          <div class="quiz-options">
+            ${item.opts.map((o, oi) => `<button class="quiz-opt" data-qi="${idx}" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+          </div>
+          <div class="quiz-fb" id="qfb-${idx}"></div>
+        `;
+        box.appendChild(div);
+      });
+      box.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.onclick = () => {
+          const qi = parseInt(btn.dataset.qi), oi = parseInt(btn.dataset.oi);
+          const item = quizData[qi];
+          const siblings = btn.parentElement.querySelectorAll('.quiz-opt');
+          siblings.forEach((b, i) => {
+            b.classList.remove('correct', 'wrong');
+            if (i === item.ans) b.classList.add('correct');
+          });
+          if (oi !== item.ans) btn.classList.add('wrong');
+          const fb = document.getElementById('qfb-' + qi);
+          fb.style.display = 'block';
+          fb.style.color = oi === item.ans ? 'var(--success)' : 'var(--danger)';
+          fb.textContent = (oi === item.ans ? '✅ ' : '❌ 再看看：') + item.exp;
+        };
+      });
+    }
+    document.getElementById('resetQuizBtn').onclick = renderQuiz;
+
+    // ==================== 14. INIT & RESIZE ====================
+    function redrawAllCanvases() {
+      drawLab2();
+      drawLab3();
+      drawLab4();
+      drawLab8();
+      drawLab9();
+      drawLab10();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMasteryControls();
+      applyFilter();
+      updateLab1();
+      updateLab5();
+      updateLab6();
+      renderLU();
+      populateP10StaticTable();
+      renderQuiz();
+      redrawAllCanvases();
+
+      // Render KaTeX once loaded (with multi-CDN fallback for iPad / campus Wi-Fi)
+      const fallbackCdns = [
+        'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11',
+        'https://unpkg.com/katex@0.16.11/dist'
+      ];
+      let katexWait = 0;
+      let fallbackIdx = 0;
+      const loadFallbackCdn = (base) => {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = base + '/katex.min.css';
+        document.head.appendChild(css);
+        const s1 = document.createElement('script');
+        s1.src = base + '/katex.min.js';
+        s1.onload = () => {
+          const s2 = document.createElement('script');
+          s2.src = base + '/contrib/auto-render.min.js';
+          s2.onload = tryRenderMath;
+          document.head.appendChild(s2);
+        };
+        document.head.appendChild(s1);
+      };
+      const tryRenderMath = () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } else {
+          katexWait += 150;
+          if (katexWait >= 2000 * (fallbackIdx + 1) && fallbackIdx < fallbackCdns.length) {
+            loadFallbackCdn(fallbackCdns[fallbackIdx++]);
+          }
+          if (katexWait < 14000) setTimeout(tryRenderMath, 150);
+        }
+      };
+      tryRenderMath();
+    });
+
+    window.addEventListener('resize', () => {
+      clearTimeout(window._rsz);
+      window._rsz = setTimeout(redrawAllCanvases, 120);
+    });
+  </script>
+</body>
+</html>
