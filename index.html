@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="数值分析复习" />
@@ -1385,7 +1386,7 @@
                 <strong>算复化梯形公式的等份数 $n$（每步变形全展开）：</strong>
                 <ul>
                   <li><strong>① 写公式：</strong>复化梯形误差界公式是 $|R_T| \le \dfrac{b-a}{12}\cdot h^2 \cdot M_2$。</li>
-                  <li><strong>② 代已知数：</strong>这里 $a=0,\ b=1 \implies b-a=1$；步长 $h=\dfrac{1}{n} \implies h^2 = \dfrac{1}{n^2}$；$M_2 = 6\mathrm{e}$：
+                  <li><strong>② 代已知数：</strong>这里 $a=0,\ b=1 \implies b-a=1$；步长 $h=\dfrac{1}{n} \implies h^2 = \dfrac{1}{n^2}$；$M_2 = 6\mathrm{e}$，代入得
                     $$|R_T| \le \frac{1}{12} \cdot \frac{1}{n^2} \cdot 6\mathrm{e} = \frac{6\mathrm{e}}{12 n^2} = \frac{\mathrm{e}}{2n^2}$$
                     （最后一步分子分母同除以 $6$ 约分。）
                   </li>
