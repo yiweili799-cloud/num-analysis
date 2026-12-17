@@ -1336,59 +1336,93 @@
           </div>
           <div class="solution-content">
             <div class="beginner-box">
-              <div class="beginner-title">🌱 第 0 步：这道题到底在做什么？（人话版）</div>
-              函数 $\mathrm{e}^{x^2}$ 找不到初等原函数，算不了牛顿-莱布尼茨公式，只能把积分区间 $[0,1]$ 切成很多小窄条来拼出面积：<br/>
-              • 每小条用<strong>直梯形</strong>拼面积，叫<strong>复化梯形公式</strong>；<br/>
-              • 每两小条用<strong>抛物线</strong>拼面积，叫<strong>复化辛普森公式</strong>。<br/>
-              切得越细（等份数越多），误差越小。这道题不让你真去算积分，只让你用误差公式反推：<strong>最少要切多少等份，才能保证误差不超过 $0.5 \times 10^{-6}$？</strong>
+              <div class="beginner-title">🌱 第 0 步：这道题到底在做什么？（彻底讲透！）</div>
+              我们要算定积分 $\int_0^1 \mathrm{e}^{x^2}\,\mathrm{d}x$（也就是曲线 $y=\mathrm{e}^{x^2}$ 在 $0$ 到 $1$ 下面的面积），但高数里找不到 $\mathrm{e}^{x^2}$ 的原函数，没法直接用牛顿-莱布尼茨公式。<br/>
+              办法是<strong>把 $[0,1]$ 切成 $n$ 个一样宽的小窄条</strong>（每条宽叫步长 $h = \frac{1-0}{n} = \frac{1}{n}$）：<br/>
+              • 每条用<strong>直梯形</strong>拼面积 $\to$ <strong>复化梯形公式</strong>；<br/>
+              • 每两条合起来用<strong>抛物线</strong>拼面积 $\to$ <strong>复化辛普森公式</strong>（所以总份数必须是<strong>偶数</strong>）。<br/>
+              <strong>核心思路（超级固定，就 3 步）：</strong>① 求导并找最大值 → ② 代进误差公式列不等式 → ③ 解不等式把 $n$ 算出来（小数一律向上进 1）！
             </div>
             <ol class="step-list">
               <li class="step-item"><span class="step-num">1</span>
-                <strong>一步步把 $f(x)=\mathrm{e}^{x^2}$ 求导到四阶导（复习复合求导 + 乘法求导）：</strong>
-                <div class="intuition-note">💡 <strong>求导提示：</strong>$(\mathrm{e}^{x^2})' = \mathrm{e}^{x^2}\cdot(x^2)' = 2x\mathrm{e}^{x^2}$；后面每一步都用乘法法则 $(u\cdot v)' = u'v + uv'$，再把公因式 $\mathrm{e}^{x^2}$ 提出来！</div>
+                <strong>【零基础拆解】一步不跳，把 $f(x)=\mathrm{e}^{x^2}$ 从一阶求导到四阶：</strong>
+                <div class="intuition-note">💡 <strong>只需要用到两条高数基础规则：</strong><br/>
+                  规则 A（指数复合求导）：$(\mathrm{e}^{x^2})' = \mathrm{e}^{x^2} \cdot (x^2)' = \mathbf{2x\mathrm{e}^{x^2}}$；<br/>
+                  规则 B（乘法求导）：$(A \cdot B)' = A'B + AB'$。下面每次求导都把 $\mathrm{e}^{x^2}$ 当作 $B$，它求导后变成 $2x\mathrm{e}^{x^2}$！
+                </div>
                 <ul>
-                  <li>一阶导：$f'(x) = 2x\mathrm{e}^{x^2}$；</li>
-                  <li>二阶导：$f''(x) = (2x)'\mathrm{e}^{x^2} + 2x(2x\mathrm{e}^{x^2}) = (2 + 4x^2)\mathrm{e}^{x^2} = \mathbf{2(1+2x^2)\mathrm{e}^{x^2}}$；</li>
-                  <li>三阶导：$f'''(x) = 2\bigl[(4x)\mathrm{e}^{x^2} + (1+2x^2)(2x\mathrm{e}^{x^2})\bigr] = 2(6x+4x^3)\mathrm{e}^{x^2} = \mathbf{4(3x+2x^3)\mathrm{e}^{x^2}}$；</li>
-                  <li>四阶导：$f^{(4)}(x) = 4\bigl[(3+6x^2)\mathrm{e}^{x^2} + (3x+2x^3)(2x\mathrm{e}^{x^2})\bigr] = \mathbf{4(3+12x^2+4x^4)\mathrm{e}^{x^2}}$。</li>
-                </ul>
-                <strong>找区间 $[0,1]$ 上的最大值：</strong>因为 $x \ge 0$ 时上面全是正项相加，越往右越大，所以最大值全在右端点 <strong>$x = 1$</strong> 处取到！
-                <ul>
-                  <li>$M_2 = f''(1) = 2(1+2)\mathrm{e}^1 = \mathbf{6\mathrm{e}} \approx 16.3097$；</li>
-                  <li>$M_4 = f^{(4)}(1) = 4(3+12+4)\mathrm{e}^1 = \mathbf{76\mathrm{e}} \approx 206.5894$。</li>
+                  <li><strong>求一阶导 $f'(x)$：</strong>直接用规则 A：
+                    $$f'(x) = \mathbf{2x\mathrm{e}^{x^2}}$$
+                  </li>
+                  <li><strong>求二阶导 $f''(x)$：</strong>把 $2x$ 当 $A$、$\mathrm{e}^{x^2}$ 当 $B$，用规则 B：
+                    $$f''(x) = (2x)'\cdot\mathrm{e}^{x^2} + 2x\cdot(\mathrm{e}^{x^2})' = 2\mathrm{e}^{x^2} + 2x\cdot(2x\mathrm{e}^{x^2}) = 2\mathrm{e}^{x^2} + 4x^2\mathrm{e}^{x^2} = \mathbf{(2 + 4x^2)\mathrm{e}^{x^2}}$$
+                    （提个 $2$ 出来就是课件上的 $2(1+2x^2)\mathrm{e}^{x^2}$，不提也完全一样！）
+                  </li>
+                  <li><strong>求三阶导 $f'''(x)$：</strong>把 $(2+4x^2)$ 当 $A$、$\mathrm{e}^{x^2}$ 当 $B$，继续用规则 B：
+                    $$f'''(x) = (2+4x^2)'\cdot\mathrm{e}^{x^2} + (2+4x^2)\cdot(2x\mathrm{e}^{x^2})$$
+                    先算导数：$(2+4x^2)' = 0 + 8x = 8x$；再展开乘法：$(2+4x^2)\cdot 2x = 4x + 8x^3$；<br/>
+                    把 $\mathrm{e}^{x^2}$ 前面的合并同类项：$8x + 4x + 8x^3 = 12x + 8x^3$：
+                    $$f'''(x) = \mathbf{(12x + 8x^3)\mathrm{e}^{x^2}} = 4(3x+2x^3)\mathrm{e}^{x^2}$$
+                  </li>
+                  <li><strong>求四阶导 $f^{(4)}(x)$：</strong>把 $(12x+8x^3)$ 当 $A$、$\mathrm{e}^{x^2}$ 当 $B$，再用一次规则 B：
+                    $$f^{(4)}(x) = (12x+8x^3)'\cdot\mathrm{e}^{x^2} + (12x+8x^3)\cdot(2x\mathrm{e}^{x^2})$$
+                    先算导数：$(12x+8x^3)' = 12 + 24x^2$；再展开乘法：$(12x+8x^3)\cdot 2x = 24x^2 + 16x^4$；<br/>
+                    合并同类项（$24x^2 + 24x^2 = 48x^2$）：
+                    $$f^{(4)}(x) = \mathbf{(12 + 48x^2 + 16x^4)\mathrm{e}^{x^2}} = 4(3+12x^2+4x^4)\mathrm{e}^{x^2}$$
+                  </li>
                 </ul>
               </li>
               <li class="step-item"><span class="step-num">2</span>
-                <strong>求复化梯形公式所需等份数 $n$（套用二阶导公式）：</strong>
-                区间 $[a,b]=[0,1]$，宽 $b-a=1$，步长 $h=\frac{1}{n}$，误差上界公式：
-                $$|R_T| \le \frac{b-a}{12} h^2 M_2 = \frac{1}{12}\cdot\frac{1}{n^2}\cdot 6\mathrm{e} = \frac{\mathrm{e}}{2n^2}$$
-                令上界 $\le \dfrac{1}{2}\times 10^{-6}$：两边同时乘 $2$ 得 $\dfrac{\mathrm{e}}{n^2} \le 10^{-6}$，翻过来得：
-                $$n^2 \ge \mathrm{e}\times 10^6 \approx 2.71828\times 10^6 \implies n \ge \sqrt{2.71828}\times 1000 \approx 1648.72$$
-                等份数必须是整数，且要“宁大勿小”向上取整 $\implies \mathbf{n = 1649}$！
+                <strong>找二阶导和四阶导在 $[0, 1]$ 上的最大值 $M_2, M_4$：</strong>
+                <div class="intuition-note">💡 <strong>为什么直接代 $x = 1$？</strong>看上面算出来的 $(2+4x^2)\mathrm{e}^{x^2}$ 和 $(12+48x^2+16x^4)\mathrm{e}^{x^2}$——全是<strong>正数和加号</strong>！在 $[0,1]$ 上，$x$ 越大结果越大，所以最大值一定在最右边 <strong>$x = 1$</strong> 处！</div>
+                <ul>
+                  <li>代入 $x=1$ 算 $M_2$：$M_2 = (2 + 4\times 1^2)\mathrm{e}^{1^2} = \mathbf{6\mathrm{e}} \approx 6\times 2.71828 = 16.3097$；</li>
+                  <li>代入 $x=1$ 算 $M_4$：$M_4 = (12 + 48\times 1^2 + 16\times 1^4)\mathrm{e}^{1^2} = (12+48+16)\mathrm{e} = \mathbf{76\mathrm{e}} \approx 76\times 2.71828 = 206.5894$。</li>
+                </ul>
               </li>
               <li class="step-item"><span class="step-num">3</span>
-                <strong>求复化辛普森公式所需等份数（套用四阶导公式，注意结果必须是偶数！）：</strong>
+                <strong>算复化梯形公式的等份数 $n$（每步变形全展开）：</strong>
                 <ul>
-                  <li><strong>按小步长 $h = \frac{1}{N}$（总计分 $N$ 等份，$N$ 必为偶数，分母记 180）：</strong>
-                    $$|R_S| \le \frac{b-a}{180} h^4 M_4 = \frac{76\mathrm{e}}{180 N^4} \le \frac{1}{2}\times 10^{-6}$$
-                    解出 $N^4 \ge \dfrac{76\mathrm{e}}{90}\times 10^6 \approx 2295438$，开两次平方根得 $N \ge (2295438)^{1/4} \approx 38.92$。<br/>
-                    因辛普森公式每 2 小段配一条抛物线，<strong>$N$ 必须取偶数</strong>，比 $38.92$ 大的最小偶数是 <strong>$N = 40$</strong>！
+                  <li><strong>① 写公式：</strong>复化梯形误差界公式是 $|R_T| \le \dfrac{b-a}{12}\cdot h^2 \cdot M_2$。</li>
+                  <li><strong>② 代已知数：</strong>这里 $a=0,\ b=1 \implies b-a=1$；步长 $h=\dfrac{1}{n} \implies h^2 = \dfrac{1}{n^2}$；$M_2 = 6\mathrm{e}$：
+                    $$|R_T| \le \frac{1}{12} \cdot \frac{1}{n^2} \cdot 6\mathrm{e} = \frac{6\mathrm{e}}{12 n^2} = \frac{\mathrm{e}}{2n^2} \quad \text{（分子分母同除以 6 约分）}$$
                   </li>
-                  <li><strong>等价写法（按大段 $m$ 记，$H=\frac{1}{m}$，分母记 2880）：</strong>
-                    $|R_S| \le \frac{76\mathrm{e}}{2880 m^4} \le 0.5\times 10^{-6} \implies m \ge 19.46 \implies m = 20$ 个大段（即 $2m = 40$ 小等份，完全等价！）。
+                  <li><strong>③ 列不等式并一步步解 $n$：</strong>题目要求误差 $\le \dfrac{1}{2}\times 10^{-6}$：
+                    $$\frac{\mathrm{e}}{2n^2} \le \frac{1}{2}\times 10^{-6}$$
+                    • 两边同时乘以 $2$（把分母上的 $2$ 消掉）：$\dfrac{\mathrm{e}}{n^2} \le 10^{-6} = \dfrac{1}{10^6}$；<br/>
+                    • 两边同乘 $n^2$ 再同乘 $10^6$（全为正数，不等号不变向）：$\mathrm{e}\times 10^6 \le n^2$，即 $n^2 \ge 2.71828 \times 1000000 = 2718281.8$；<br/>
+                    • 计算器按开根号 $\sqrt{2718281.8} \approx \mathbf{1648.72}$；<br/>
+                    • 等份数必须是整数，如果取 $1648$ 会不够，必须<strong>向上进 1</strong> $\implies \mathbf{n = 1649}$！
                   </li>
                 </ul>
+              </li>
+              <li class="step-item"><span class="step-num">4</span>
+                <strong>算复化辛普森公式的等份数 $N$（先掌握最直白的 180 记法！）：</strong>
+                <ul>
+                  <li><strong>① 写公式：</strong>把 $[0,1]$ 分成 $N$ 等份（注意 $N$ 必须是<strong>偶数</strong>），步长 $h=\dfrac{1}{N}$，误差界公式是 $|R_S| \le \dfrac{b-a}{180}\cdot h^4 \cdot M_4$。</li>
+                  <li><strong>② 代已知数：</strong>$b-a=1$，$h^4 = \dfrac{1}{N^4}$，$M_4 = 76\mathrm{e}$：
+                    $$|R_S| \le \frac{1}{180} \cdot \frac{1}{N^4} \cdot 76\mathrm{e} = \frac{76\mathrm{e}}{180 N^4}$$
+                  </li>
+                  <li><strong>③ 列不等式并一步步解 $N$：</strong>令它 $\le \dfrac{1}{2}\times 10^{-6}$：
+                    $$\frac{76\mathrm{e}}{180 N^4} \le \frac{1}{2\times 10^6}$$
+                    • 交叉相乘把 $N^4$ 挪到右边：$76\mathrm{e} \times 2 \times 10^6 \le 180 N^4$；<br/>
+                    • 两边同除以 $180$：$N^4 \ge \dfrac{152 \times 2.71828}{180} \times 10^6 \approx 2.295438 \times 10^6 = 2295438$；<br/>
+                    • <strong>怎么开四次方根？</strong>计算器对 $2295438$ <strong>连续按两次开根号</strong>：先按一次 $\sqrt{2295438} \approx 1515.07$，再按一次 $\sqrt{1515.07} \approx \mathbf{38.92}$！<br/>
+                    • 因为 $N$ 必须是<strong>偶数</strong>，比 $38.92$ 大的最小整数是 $39$（奇数不行！），再进一位得 <strong>$N = 40$</strong>！
+                  </li>
+                </ul>
+                <div class="intuition-note">📌 <strong>附注（关于“2880”记法）：</strong>有些书把每 2 小份捆成 1 个“辛普森大段”（设共 $m$ 大段，大步长 $H=\frac{1}{m}=2h$），把 $h=\frac{H}{2}$ 代进去，$h^4=\frac{H^4}{16}$，分母变成 $180\times 16 = \mathbf{2880}$，算出来 $m \ge 19.46 \to m=20$ 大段，乘以 $2$ 还是 <strong>$40$ 等份</strong>！考试直接用上面 <strong>180 记法</strong>最不容易晕！</div>
               </li>
             </ol>
             <div class="answer-banner">
               <strong>最终结论（与原版第 4 章 PPT 官方答案完全一致！）：</strong>复化梯形公式取 <strong>$n = 1649$ 等份</strong>；复化辛普森公式取 <strong>$N = 40$ 等份</strong>（即 $20$ 个辛普森子段）。
             </div>
             <div class="memory-card">
-              <div class="memory-card-title">🃏 考前记忆卡片</div>
+              <div class="memory-card-title">🃏 考前记忆卡片（照着 4 步就能做对所有同类题）</div>
               <ul>
-                <li><strong>复化梯形误差界</strong>：$\dfrac{b-a}{12}\left(\dfrac{b-a}{n}\right)^2 M_2$（梯形配 <strong>2 阶导</strong>、分母 <strong>12</strong>、$n$ 向上取整）。</li>
-                <li><strong>复化辛普森误差界</strong>：$\dfrac{b-a}{180}\left(\dfrac{b-a}{N}\right)^4 M_4$（辛普森配 <strong>4 阶导</strong>、分母 <strong>180</strong>、$N$ 向上取<strong>偶数</strong>！若按大段 $m$ 算则分母换 <strong>2880</strong>，记住 $2880=180\times 16$）。</li>
-                <li><strong>开四次方技巧</strong>：计算器按两次开根号 $\sqrt{\sqrt{\cdot}}$ 就是四次方根！</li>
+                <li><strong>复化梯形</strong>：求 <strong>2 阶导</strong>最大值 $M_2$ $\to$ 套 $\dfrac{b-a}{12}\left(\dfrac{b-a}{n}\right)^2 M_2 \le \varepsilon$ $\to$ 解出 $n$ <strong>向上取整</strong>。</li>
+                <li><strong>复化辛普森</strong>：求 <strong>4 阶导</strong>最大值 $M_4$ $\to$ 套 $\dfrac{b-a}{180}\left(\dfrac{b-a}{N}\right)^4 M_4 \le \varepsilon$ $\to$ 开两次根号得 $N$，<strong>向上取偶数</strong>！</li>
+                <li><strong>分母口诀</strong>：梯形记 <strong>12</strong>（配 2 次方），辛普森记 <strong>180</strong>（配 4 次方；按大段记 <strong>2880</strong>）。</li>
               </ul>
             </div>
           </div>
@@ -2021,10 +2055,14 @@
           </div>
           <div class="solution-content">
             <div class="beginner-box" style="margin-bottom:10px;">
-              <div class="beginner-title">🌱 零基础拆解：为什么精度阶数比局部截断误差“少 1 次”？</div>
-              • <strong>局部截断误差</strong> = 只迈 <strong>1 步</strong>犯的错，大小约为 $h^{p+1}$。<br/>
-              • 从 $0$ 走到 $1$ 总共要迈 $\frac{1}{h}$ 步，每步的错累加起来，总误差大致是 $\frac{1}{h} \times h^{p+1} = \mathbf{h^p}$！<br/>
-              • <strong>必背速查：</strong>方法精度阶数 = 局部截断误差次方 <strong>减 1</strong>！背熟三个常用法：<strong>欧拉 1 阶（局部 $O(h^2)$）、改进欧拉 2 阶（局部 $O(h^3)$）、经典 RK4 4 阶（局部 $O(h^5)$）</strong>。
+              <div class="beginner-title">🌱 零基础拆解：举个具体例子，3 秒懂为什么“局部次方减 1 = 精度阶数”！</div>
+              先搞懂两个词的意思：<br/>
+              • <strong>局部截断误差 $O(h^{p+1})$</strong> = 迈 <strong>1 小步</strong>时犯的错（$O(\cdot)$ 就是“跟它差不多大”的意思）；<br/>
+              • <strong>方法具有 $p$ 阶精度</strong> = 从头到尾走完<strong>全部步数</strong>，最后累加起来的总误差大约是 $O(h^p)$！<br/>
+              <strong>拿具体数字感受一下：</strong>假设从 $0$ 走到 $1$，每步跨 $h = 0.1$，一共要走 $\dfrac{1}{h} = 10$ 步：<br/>
+              • <strong>欧拉法</strong>每走 1 步错 $h^2 = 0.01$（局部 $O(h^2)$），走完 10 步累计错 $10 \times 0.01 = 0.1 = h^{\mathbf{1}}$ $\implies$ <strong>1 阶精度</strong>！<br/>
+              • <strong>改进欧拉法</strong>每走 1 步错 $h^3 = 0.001$（局部 $O(h^3)$），走完 10 步累计错 $10 \times 0.001 = 0.01 = h^{\mathbf{2}}$ $\implies$ <strong>2 阶精度</strong>！<br/>
+              • <strong>一般规律</strong>：每走 1 步错 $h^{p+1}$，走完 $\frac{1}{h}$ 步累计错 $\frac{1}{h}\times h^{p+1} = h^{\mathbf{p}}$ $\implies$ <strong>$p$ 阶精度</strong>！（顺便背：经典 RK4 是局部 $O(h^5)$、整体 <strong>4 阶精度</strong>。）
             </div>
             <div class="answer-banner" style="margin-top:0;">
               <strong>答案：</strong>第 1 空填 <strong>$p$</strong>（若原卷印刷实为 $O(h^6)$ 则填 <strong>$5$</strong>）；欧拉法为 <strong>$1$</strong> 阶精度；改进的欧拉法为 <strong>$2$</strong> 阶精度。
