@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#2563eb" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ctext x='64' y='88' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='74' fill='white'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <title>数值分析期末重点复习系统 · 精讲与交互实验</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./katex/katex.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';" />
+  <script defer src="./katex/katex.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';document.head.appendChild(s);"></script>
+  <script defer src="./katex/contrib/auto-render.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js';document.head.appendChild(s);"></script>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -277,7 +277,7 @@
       box-shadow: var(--shadow);
       margin-bottom: 28px;
       overflow: hidden;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 120px;
     }
     .problem-card.hidden-by-filter { display: none; }
 
@@ -665,8 +665,9 @@
     .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
     .quiz-fb { margin-top: 8px; font-size: 0.84rem; font-weight: 600; display: none; }
 
-    /* Math display scrolling */
-    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 0.6em 0 !important; }
+    /* Math display scrolling + anti-double-render safeguard for iPad Safari */
+    .katex-display { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 4px 0; margin: 0.6em 0 !important; }
+    .katex .katex-mathml { position: absolute !important; clip: rect(1px, 1px, 1px, 1px) !important; padding: 0 !important; border: 0 !important; height: 1px !important; width: 1px !important; overflow: hidden !important; }
 
     /* Responsive */
     @media (max-width: 960px) {
@@ -1355,7 +1356,7 @@
                     $$f'(x) = \mathbf{2x\mathrm{e}^{x^2}}$$
                   </li>
                   <li><strong>求二阶导 $f''(x)$：</strong>把 $2x$ 当 $A$、$\mathrm{e}^{x^2}$ 当 $B$，用规则 B：
-                    $$f''(x) = (2x)'\cdot\mathrm{e}^{x^2} + 2x\cdot(\mathrm{e}^{x^2})' = 2\mathrm{e}^{x^2} + 2x\cdot(2x\mathrm{e}^{x^2}) = 2\mathrm{e}^{x^2} + 4x^2\mathrm{e}^{x^2} = \mathbf{(2 + 4x^2)\mathrm{e}^{x^2}}$$
+                    $$\begin{aligned} f''(x) &= (2x)'\cdot\mathrm{e}^{x^2} + 2x\cdot(\mathrm{e}^{x^2})' \\ &= 2\mathrm{e}^{x^2} + 2x\cdot(2x\mathrm{e}^{x^2}) = \mathbf{(2 + 4x^2)\mathrm{e}^{x^2}} \end{aligned}$$
                     （提个 $2$ 出来就是课件上的 $2(1+2x^2)\mathrm{e}^{x^2}$，不提也完全一样！）
                   </li>
                   <li><strong>求三阶导 $f'''(x)$：</strong>把 $(2+4x^2)$ 当 $A$、$\mathrm{e}^{x^2}$ 当 $B$，继续用规则 B：
@@ -1385,7 +1386,8 @@
                 <ul>
                   <li><strong>① 写公式：</strong>复化梯形误差界公式是 $|R_T| \le \dfrac{b-a}{12}\cdot h^2 \cdot M_2$。</li>
                   <li><strong>② 代已知数：</strong>这里 $a=0,\ b=1 \implies b-a=1$；步长 $h=\dfrac{1}{n} \implies h^2 = \dfrac{1}{n^2}$；$M_2 = 6\mathrm{e}$：
-                    $$|R_T| \le \frac{1}{12} \cdot \frac{1}{n^2} \cdot 6\mathrm{e} = \frac{6\mathrm{e}}{12 n^2} = \frac{\mathrm{e}}{2n^2} \quad \text{（分子分母同除以 6 约分）}$$
+                    $$|R_T| \le \frac{1}{12} \cdot \frac{1}{n^2} \cdot 6\mathrm{e} = \frac{6\mathrm{e}}{12 n^2} = \frac{\mathrm{e}}{2n^2}$$
+                    （最后一步分子分母同除以 $6$ 约分。）
                   </li>
                   <li><strong>③ 列不等式并一步步解 $n$：</strong>题目要求误差 $\le \dfrac{1}{2}\times 10^{-6}$：
                     $$\frac{\mathrm{e}}{2n^2} \le \frac{1}{2}\times 10^{-6}$$
@@ -3308,9 +3310,9 @@
         opts: ['2', '3', '4', '5'],
         ans: 1,
         steps: [
-          '🌱 <strong>人话思路：</strong>和重点题 1 一模一样！先找首位数字 a₁，再拿 n=2,3,4 挨个往定理 1 公式里试，看哪一位开始小于 0.2%（即 0.002）。',
-          '✍️ <strong>一步步算：</strong>① 因为 7²=49 < 50 < 64=8²，所以 √50 ≈ 7.071…，首位非零数字 <strong>a₁ = 7</strong>。',
-          '② 套公式 εᵣ* ≤ 1/(2a₁) × 10⁻⁽ⁿ⁻¹⁾ = (1/14) × 10⁻⁽ⁿ⁻¹⁾ ≈ 0.0714 × 10⁻⁽ⁿ⁻¹⁾。',
+          '🌱 <strong>人话思路：</strong>和重点题 1 一模一样！先找首位数字 a<sub>1</sub>，再拿 n=2,3,4 挨个往定理 1 公式里试，看哪一位开始小于 0.2%（即 0.002）。',
+          '✍️ <strong>一步步算：</strong>① 因为 7<sup>2</sup>=49 &lt; 50 &lt; 64=8<sup>2</sup>，所以 √50 ≈ 7.071…，首位非零数字 <strong>a<sub>1</sub> = 7</strong>。',
+          '② 套公式 ε<sub>r</sub>* ≤ 1/(2a<sub>1</sub>) × 10<sup>-(n-1)</sup> = (1/14) × 10<sup>-(n-1)</sup> ≈ 0.0714 × 10<sup>-(n-1)</sup>。',
           '③ 逐个试：n=2 时 → 0.0714 × 0.1 = 0.00714 = <strong>0.714%</strong>（比 0.2% 大 ❌）；n=3 时 → 0.0714 × 0.01 = 0.000714 = <strong>0.0714%</strong>（比 0.2% 小 ✅！）。',
           '🃏 <strong>结论：</strong>选 <strong>B（3 位）</strong>，此时 √50 ≈ 7.07。'
         ]
@@ -3322,20 +3324,20 @@
         steps: [
           '🌱 <strong>人话思路：</strong>已知两点 (2, 4) 和 (10, 12)，连一条直线，问 x=7 时直线有多高！',
           '✍️ <strong>法 1（按比例秒算）：</strong>从 x=2 到 x=10 走了 8 格，y 从 4 涨到 12 也涨了 8 格（每走 1 格涨 1 格！）。x=7 比 x=2 多走 5 格，所以 y = 4 + 5 = <strong>9</strong>！',
-          '✍️ <strong>法 2（套拉格朗日公式）：</strong>L₁(7) = 4×(7−10)/(2−10) + 12×(7−2)/(10−2) = 4×(3/8) + 12×(5/8) = 1.5 + 7.5 = <strong>9</strong>。',
+          '✍️ <strong>法 2（套拉格朗日公式）：</strong>L<sub>1</sub>(7) = 4×(7−10)/(2−10) + 12×(7−2)/(10−2) = 4×(3/8) + 12×(5/8) = 1.5 + 7.5 = <strong>9</strong>。',
           '🃏 <strong>结论：</strong>选 <strong>C（9）</strong>。'
         ]
       },
       {
-        q: '9. 利用复合梯形求积公式近似计算定积分 I = ∫₀¹ cos x dx，要求计算误差不超过 10⁻⁴，试着估计区间等分数 n = ( )。',
+        q: '9. 利用复合梯形求积公式近似计算定积分 I = ∫<sub>0</sub><sup>1</sup> cos x dx，要求计算误差不超过 10<sup>-4</sup>，试着估计区间等分数 n = ( )。',
         opts: ['20', '25', '29', '30'],
         ans: 2,
         steps: [
-          '🌱 <strong>人话思路：</strong>和重点题 6 的梯形部分一模一样！先求二阶导最大值 M₂，再套梯形误差公式反解 n。',
+          '🌱 <strong>人话思路：</strong>和重点题 6 的梯形部分一模一样！先求二阶导最大值 M<sub>2</sub>，再套梯形误差公式反解 n。',
           '✍️ <strong>一步步算：</strong>① 求导：f(x) = cos x → f\'(x) = −sin x → <strong>f\'\'(x) = −cos x</strong>。',
-          '② 找最大值：在 [0, 1] 上 |−cos x| = cos x，x=0 时最大，所以 <strong>M₂ = cos 0 = 1</strong>。',
-          '③ 套梯形误差公式（a=0, b=1, h=1/n）：|R_T| ≤ (b−a)/12 · h² · M₂ = 1/(12n²) × 1 ≤ 10⁻⁴。',
-          '④ 解不等式：12n² ≥ 10000 → n² ≥ 10000/12 ≈ 833.33 → 开根号得 n ≥ <strong>28.87</strong>，向上取最小整数得 <strong>n = 29</strong>！',
+          '② 找最大值：在 [0, 1] 上 |−cos x| = cos x，x=0 时最大，所以 <strong>M<sub>2</sub> = cos 0 = 1</strong>。',
+          '③ 套梯形误差公式（a=0, b=1, h=1/n）：|R<sub>T</sub>| ≤ (b−a)/12 · h<sup>2</sup> · M<sub>2</sub> = 1/(12n<sup>2</sup>) × 1 ≤ 10<sup>-4</sup>。',
+          '④ 解不等式：12n<sup>2</sup> ≥ 10000 → n<sup>2</sup> ≥ 10000/12 ≈ 833.33 → 开根号得 n ≥ <strong>28.87</strong>，向上取最小整数得 <strong>n = 29</strong>！',
           '🃏 <strong>结论：</strong>选 <strong>C（29）</strong>。'
         ]
       },
@@ -3350,16 +3352,16 @@
         ]
       },
       {
-        q: '11. 已知方程 5x - cos x - 1 = 0 在区间 [0,1] 内有唯一实根，则迭代格式 x_{n+1} = (1 + cos x_n) / 5 是 ( )。',
+        q: '11. 已知方程 5x - cos x - 1 = 0 在区间 [0,1] 内有唯一实根，则迭代格式 x<sub>n+1</sub> = (1 + cos x<sub>n</sub>) / 5 是 ( )。',
         opts: ['收敛', '发散', '既不收敛也不发散', '不一定'],
         ans: 0,
         steps: [
-          '🌱 <strong>人话思路（零基础秒懂“不动点迭代收敛”）：</strong>把右边记成函数 φ(x) = (1 + cos x)/5。我们随便猜个 x₀ 不断往里代：x₁=φ(x₀), x₂=φ(x₁)… 怎么判断它会不会越算越接近真根（收敛）？',
+          '🌱 <strong>人话思路（零基础秒懂“不动点迭代收敛”）：</strong>把右边记成函数 φ(x) = (1 + cos x)/5。我们随便猜个 x<sub>0</sub> 不断往里代：x<sub>1</sub>=φ(x<sub>0</sub>), x<sub>2</sub>=φ(x<sub>1</sub>)… 怎么判断它会不会越算越接近真根（收敛）？',
           '💡 <strong>唯一必背判据（压缩映射）：</strong>只需看导数绝对值 <strong>|φ\'(x)| 是否处处小于 1</strong>！因为 |φ\'(x)| 衡量误差每次会放大还是缩小——小于 1 就像往漩涡里吸，误差每代一次变小一次，<strong>一定收敛</strong>！',
           '✍️ <strong>一步步算：</strong>① 求导：φ\'(x) = (1 + cos x)\' / 5 = <strong>−sin x / 5</strong>。',
-          '② 估大小：在 [0, 1] 上 |sin x| ≤ sin(1) ≈ 0.8415（就算不知道 sin 1，也知道 |sin x| 永远 ≤ 1！），所以 <strong>|φ\'(x)| ≤ 1/5 = 0.2 < 1</strong>！',
+          '② 估大小：在 [0, 1] 上 |sin x| ≤ sin(1) ≈ 0.8415（就算不知道 sin 1，也知道 |sin x| 永远 ≤ 1！），所以 <strong>|φ\'(x)| ≤ 1/5 = 0.2 &lt; 1</strong>！',
           '③ 再看范围：cos x 在 [0,1] 上介于 0.54 到 1 之间，所以 φ(x) ∈ [0.308, 0.4] 稳稳落在 [0,1] 里面不会跑出去。',
-          '🃏 <strong>结论：</strong>满足 |φ\'(x)| < 1 且不跑出区间，必收敛，选 <strong>A（收敛）</strong>！'
+          '🃏 <strong>结论：</strong>满足 |φ\'(x)| &lt; 1 且不跑出区间，必收敛，选 <strong>A（收敛）</strong>！'
         ]
       },
       {
@@ -3367,9 +3369,9 @@
         opts: ['1.3200', '1.3733', '1.4142', '1.4500'],
         ans: 1,
         steps: [
-          '🌱 <strong>人话思路：</strong>从 x=0 走到 x=0.4，步长 h=0.2，正好走 <strong>2 步</strong>（0 → 0.2 → 0.4）。每步套欧拉公式：<strong>y_新 = y_旧 + 0.2 × (y_旧 − 2x_旧 / y_旧)</strong>！',
-          '✍️ <strong>第 1 步（0 → 0.2，代入 x₀=0, y₀=1）：</strong><br/>坡度 f(0, 1) = 1 − (2×0)/1 = 1；<br/>y(0.2) = 1 + 0.2 × 1 = <strong>1.2000</strong>。',
-          '✍️ <strong>第 2 步（0.2 → 0.4，代入 x₁=0.2, y₁=1.2）：</strong><br/>坡度 f(0.2, 1.2) = 1.2 − (2×0.2)/1.2 = 1.2 − 0.4/1.2 = 1.2 − 0.333333 = 0.866667；<br/>y(0.4) = 1.2 + 0.2 × 0.866667 = 1.2 + 0.173333 = <strong>1.3733</strong>。',
+          '🌱 <strong>人话思路：</strong>从 x=0 走到 x=0.4，步长 h=0.2，正好走 <strong>2 步</strong>（0 → 0.2 → 0.4）。每步套欧拉公式：<strong>y<sub>新</sub> = y<sub>旧</sub> + 0.2 × (y<sub>旧</sub> − 2x<sub>旧</sub> / y<sub>旧</sub>)</strong>！',
+          '✍️ <strong>第 1 步（0 → 0.2，代入 x<sub>0</sub>=0, y<sub>0</sub>=1）：</strong><br/>坡度 f(0, 1) = 1 − (2×0)/1 = 1；<br/>y(0.2) = 1 + 0.2 × 1 = <strong>1.2000</strong>。',
+          '✍️ <strong>第 2 步（0.2 → 0.4，代入 x<sub>1</sub>=0.2, y<sub>1</sub>=1.2）：</strong><br/>坡度 f(0.2, 1.2) = 1.2 − (2×0.2)/1.2 = 1.2 − 0.4/1.2 = 1.2 − 0.333333 = 0.866667；<br/>y(0.4) = 1.2 + 0.2 × 0.866667 = 1.2 + 0.173333 = <strong>1.3733</strong>。',
           '🃏 <strong>结论：</strong>选 <strong>B（1.3733）</strong>。'
         ]
       }
