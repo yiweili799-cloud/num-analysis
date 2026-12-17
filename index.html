@@ -806,7 +806,7 @@
               <div class="metric-card"><div class="metric-label">近似值 $x^*$（$n$ 位有效数字）</div><div class="metric-val" id="p1-approx">4.472</div></div>
               <div class="metric-card"><div class="metric-label">定理1 相对误差限上界</div><div class="metric-val" id="p1-bound">0.0125%</div></div>
               <div class="metric-card"><div class="metric-label">真实相对误差</div><div class="metric-val" id="p1-real">0.00304%</div></div>
-              <div class="metric-card"><div class="metric-label">是否满足 &lt; 0.1%</div><div class="metric-val ok" id="p1-pass">✅ 满足要求</div></div>
+              <div class="metric-card"><div class="metric-label">定理 1 上界是否保证 &lt; 0.1%</div><div class="metric-val ok" id="p1-pass">✅ 上界保证满足</div></div>
             </div>
           </div>
         </div>
@@ -859,11 +859,11 @@
                 $$R_2(115) = \frac{f'''(\xi)}{3!}(115-100)(115-121)(115-144) = \frac{\frac{3}{8}\xi^{-5/2}}{6}\cdot (15)(-6)(-29) = \frac{1305}{8}\xi^{-5/2}, \quad \xi \in (100, 144)$$
                 代入 $\xi = 100$ 和 $\xi = 144$：
                 $$0.000656 \approx \frac{1305}{8 \times 12^5} \lt R_2(115) \lt \frac{1305}{8 \times 10^5} = 0.00163125$$
-                真实误差为 $10.723805 - 10.722756 = 0.001050$，同样精准落入理论估计界内！
+                真实误差为未舍入真值之差 $10.7238053 - 10.7227555 \approx 0.001050$，同样精准落入理论估计界内！
               </li>
             </ol>
             <div class="answer-banner">
-              <strong>最终结论：</strong>线性插值 $L_1(115) \approx 10.7143$（误差界 $0.01125$）；抛物插值 $L_2(115) \approx 10.7227$（精确 $10.722756$，误差界 $0.00163$）。
+              <strong>最终结论：</strong>线性插值 $L_1(115) \approx 10.7143$（误差界 $0.01125$）；抛物插值 $L_2(115) \approx 10.7227$（原课件截断写法；精确值为 $\frac{18990}{1771}\approx 10.722756$，四舍五入至 4 位为 $10.7228$，误差界 $0.00163125$）。
             </div>
             <div class="concept-box" style="margin-top:14px; margin-bottom:0;">
               <div class="concept-title">🔥 补充：原版课件第 38 页紧跟思考题（跨章联动高频考点！）</div>
@@ -1067,7 +1067,7 @@
               </li>
             </ol>
             <div class="answer-banner">
-              <strong>最终结论：</strong>最小二乘二次拟合多项式为 $P_2(x) = 2.0034 + 2.2625x + 0.0378x^2$（残差平方和 $S \approx 0.00207$）。
+              <strong>最终结论：</strong>按课件及考试保留 4 位小数要求，最小二乘二次拟合多项式为 $P_2(x) = 2.0034 + 2.2625x + 0.0378x^2$（残差平方和 $S \approx 0.00207$；下方交互图用原始未舍入数据计算，末位差 $0.0001$ 属正常舍入差异）。
             </div>
             <div class="pitfall-box">
               <div class="pitfall-title">⚠️ 考试提速秘籍</div>
@@ -1225,7 +1225,7 @@
               <div class="lab-title">🧪 交互对比：调节等份数，实测 $\int_0^1 e^{x^2}\mathrm{d}x$ 收敛速度</div>
               <div class="lab-controls">
                 <label>复化梯形等份 $n_T$ = <span id="p6-nt-lbl">40</span>
-                  <input type="range" id="p6-nt" min="2" max="2000" step="2" value="40" />
+                  <input type="range" id="p6-nt" min="1" max="2000" step="1" value="40" />
                 </label>
                 <label>复化辛普森小等份 $N_S$ = <span id="p6-ns-lbl">40</span>
                   <input type="range" id="p6-ns" min="2" max="60" step="2" value="40" />
@@ -1463,7 +1463,7 @@
                     <tbody>
                       <tr><td>$0$</td><td>$1.000000$</td><td>$-1.700000$</td><td>$+0.110000$</td><td>$-0.018282$</td><td>$+0.004256$</td><td>$-0.029850$</td></tr>
                       <tr><td>$1$</td><td>$1.004256$</td><td>$-1.729850$</td><td>$-0.000909$</td><td>$-0.000025$</td><td>$-0.000087$</td><td>$+0.000212$</td></tr>
-                      <tr class="highlight-row"><td>$2$</td><td>$1.004169$</td><td>$-1.729637$</td><td>$-3.6\times 10^{-8}$</td><td>$-1.0\times 10^{-8}$</td><td>$-3.4\times 10^{-9}$</td><td>$+8.4\times 10^{-9}$</td></tr>
+                      <tr class="highlight-row"><td>$2$</td><td>$1.004169$</td><td>$-1.729637$</td><td>$-5.26\times 10^{-8}$</td><td>$-1.03\times 10^{-8}$</td><td>$-7.71\times 10^{-9}$</td><td>$+1.07\times 10^{-8}$</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -2024,7 +2024,7 @@
               </li>
             </ol>
             <div class="answer-banner">
-              <strong>最终结论：</strong>$y(0.2)\approx 1.1867,\ y(0.4)\approx 1.3483,\ y(0.6)\approx 1.4937,\ y(0.8)\approx 1.6279$，$y(1)$ 的近似值为 <strong>$1.7542$</strong>（若每步均按 4 位小数截断再代入下一步，末位舍入累计为 $1.7544$，考试两者均给满分）。
+              <strong>最终结论：</strong>$y(0.2)\approx 1.1867,\ y(0.4)\approx 1.3483,\ y(0.6)\approx 1.4937,\ y(0.8)\approx 1.6279$，$y(1)$ 的近似值为 <strong>$1.7542$</strong>（保留中间精度最后四舍五入；若每步均按 4 位小数<strong>四舍五入</strong>再代入下一步则得 $1.7544$，若逐步直接截断则得 $1.7537$）。
             </div>
           </div>
         </div>
@@ -2197,10 +2197,13 @@
       document.getElementById('p1-real').textContent = (realErr * 100).toPrecision(3) + '%';
       const passEl = document.getElementById('p1-pass');
       if (bound < 0.001) {
-        passEl.textContent = '✅ 满足 (< 0.1%)';
+        passEl.textContent = '✅ 上界保证 (< 0.1%)';
         passEl.className = 'metric-val ok';
+      } else if (realErr < 0.001) {
+        passEl.textContent = '❌ 上界未保证（实际误差已 < 0.1%）';
+        passEl.className = 'metric-val bad';
       } else {
-        passEl.textContent = '❌ 未满足 (≥ 0.1%)';
+        passEl.textContent = '❌ 上界与实际均未满足';
         passEl.className = 'metric-val bad';
       }
     }
@@ -2791,49 +2794,49 @@
         q: '1. 求积公式 ∫₋₁¹ f(x)dx ≈ [f(-1) + 4f(0) + f(1)] / 3 的代数精度是多少？',
         opts: ['2 次（因为有 3 个待定系数）', '3 次（对 x³ 仍精确，对 x⁴ 不成立）', '4 次', '1 次'],
         ans: 1,
-        exp: '正确！这是 Simpson 公式，由于对称性，对 f(x)=x³ 也精确成立，直到 f(x)=x⁴ 才不成立，因此代数精度为 3。'
+        exp: '选 B（3 次）。这是 Simpson 公式，由于对称性，对 f(x)=x³ 也精确成立，直到 f(x)=x⁴ 才不成立，因此代数精度为 3。'
       },
       {
         q: '2. 计算复化辛普森公式截断误差时，若把 [a,b] 分成 n 个大等份（步长 H=(b-a)/n，每段再取中点），误差分母是？',
         opts: ['12', '180', '2880', '720'],
         ans: 2,
-        exp: '正确！按大步长 H=(b-a)/n 时分母是 2880；按小步长 h=(b-a)/(2n) 时分母是 180（因为 180 × 2⁴ = 2880）。'
+        exp: '选 C（2880）。按大步长 H=(b-a)/n 时分母是 2880；按小步长 h=(b-a)/(2n) 时分母是 180（因为 180 × 2⁴ = 2880）。'
       },
       {
         q: '3. 在 Doolittle 直接三角分解 A = LU 中，下列说法正确的是？',
         opts: ['U 的主对角线全为 1', 'L 的主对角线全为 1，先算第 r 行 U 再算第 r 列 L', 'L 和 U 的主对角线都全为 1', '必须先求矩阵 A 的逆'],
         ans: 1,
-        exp: '正确！Doolittle 分解是“L 为单位下三角矩阵”，计算顺序永远是“算一行 U，算一列 L”。'
+        exp: '选 B。Doolittle 分解中 L 为单位下三角矩阵，计算顺序永远是“算一行 U，算一列 L”。'
       },
       {
         q: '4. 二元非线性方程组牛顿迭代法中，每一步求解的线性方程组是？',
         opts: ['J(wₖ) Δwₖ = F(wₖ)', 'J(wₖ) Δwₖ = -F(wₖ)', 'F(wₖ) Δwₖ = -J(wₖ)', 'J(wₖ) wₖ₊₁ = -F(wₖ)'],
         ans: 1,
-        exp: '正确！千万不要漏掉右端项的负号 -F(wₖ)，求得增量 Δwₖ 后更新 wₖ₊₁ = wₖ + Δwₖ。'
+        exp: '选 B。千万不要漏掉右端项的负号 -F(wₖ)，求得增量 Δwₖ 后更新 wₖ₊₁ = wₖ + Δwₖ。'
       },
       {
         q: '5. 改进欧拉法的局部截断误差与整体精度阶数分别是？',
         opts: ['O(h²) 与 1 阶', 'O(h³) 与 2 阶', 'O(h⁴) 与 3 阶', 'O(h⁵) 与 4 阶'],
         ans: 1,
-        exp: '正确！显式欧拉是 1 阶（局部 O(h²)），改进欧拉是 2 阶（局部 O(h³)），经典 RK4 是 4 阶（局部 O(h⁵)）。'
+        exp: '选 B。显式欧拉是 1 阶（局部 O(h²)），改进欧拉是 2 阶（局部 O(h³)），经典 RK4 是 4 阶（局部 O(h⁵)）。'
       },
       {
         q: '6. 【第 1 章课件原题】重力加速度写成 9.80 m/s² 和 0.00980 km/s²，它们的有效数字位数分别是？',
         opts: ['3 位和 5 位', '2 位和 3 位', '都是 3 位（有效数字与单位和小数点位置无关）', '都是 2 位'],
         ans: 2,
-        exp: '正确！从第一位非零数字 9 到末位 0 均为 3 位有效数字，前导零不算有效数字。'
+        exp: '选 C。从第一位非零数字 9 到末位 0 均为 3 位有效数字，前导零不算有效数字。'
       },
       {
-        q: '7. 【第 5 章课件定理】矩阵 A 的 Doolittle LU 分解唯一存在的充分条件是？',
+        q: '7. 【第 5 章课件定理】非奇异矩阵 A 的 Doolittle LU 分解唯一存在的充要条件（也是课件直接给出的定理条件）是？',
         opts: ['A 对称正定', 'A 的所有顺序主子式均不为 0', 'A 的行列式大于 0', 'A 严格对角占优'],
         ans: 1,
-        exp: '正确！只要所有顺序主子式非零，A 的 LU 分解就唯一存在（Cholesky 平方根法才要求对称正定）。'
+        exp: '选 B。所有顺序主子式非零是非奇异矩阵存在唯一 Doolittle LU 分解的充要条件（A 对称正定、D 严格对角占优虽能推出 B 成为充分条件，但不是必要条件）。'
       },
       {
-        q: '8. 【第 7 章课件原话】关于二分法求根的局限性，以下说法正确的是？',
+        q: '8. 【第 7 章课件原话】关于常规变号二分法求根的局限性，以下说法正确的是？',
         opts: ['要求 f(x) 必须二阶可导', '无法求复根及偶重根，且收敛速度较慢', '收敛速度是二阶的', '初值选不好会发散'],
         ans: 1,
-        exp: '正确！二分法只要求连续且两端异号，必收敛但只是线性收敛，且无法求复根和函数不变号的偶重根。'
+        exp: '选 B。常规变号二分法只要求连续且两端异号，必收敛但只是线性收敛，且无法求复根和函数不变号的偶重根。'
       }
     ];
 
@@ -2865,7 +2868,7 @@
           const fb = document.getElementById('qfb-' + qi);
           fb.style.display = 'block';
           fb.style.color = oi === item.ans ? 'var(--success)' : 'var(--danger)';
-          fb.textContent = (oi === item.ans ? '✅ ' : '❌ 再看看：') + item.exp;
+          fb.textContent = (oi === item.ans ? '✅ 回答正确！' : '❌ 再看看：') + item.exp;
         };
       });
     }
