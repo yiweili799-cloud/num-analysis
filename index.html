@@ -1791,11 +1791,31 @@
             <div class="beginner-box">
               <div class="beginner-title">🌱 第 0 步：这道题到底在做什么？（人话版）</div>
               想象你在爬一座看不清全貌的山：题目只告诉你<strong>起点高度 $y(0)=1$</strong>，以及任意位置的<strong>坡度（斜率）公式 $f(x,y) = y' = y - \frac{2x}{y}$</strong>。现在每次往前迈一步 $h = 0.1$，让你一步步推算出 $x=0.1, 0.2, \dots, 1.0$ 时的高度：<br/>
-              • <strong>欧拉法（直走法）</strong>：看一眼脚下的坡度 $K_1$，闷头直着走一步：$y_{\text{新}} = y_{\text{旧}} + h \cdot K_1$（简单，但容易越走越偏）。<br/>
-              • <strong>改进欧拉法（先探路再取平均）</strong>：先按欧拉法试走一步到 $y_p$，看看那里的坡度 $K_2$ 是多少，再把起点坡度 $K_1$ 和终点坡度 $K_2$ <strong>取平均值 $\frac{K_1+K_2}{2}$</strong>，重新从起点迈这一步！精度瞬间提高 10 倍！
+              • <strong>欧拉法（看 1 个坡度）</strong>：看一眼脚下的坡度 $K_1$，闷头直着走一步：$y_{\text{新}} = y_{\text{旧}} + h \cdot K_1$（最简单，但容易越走越偏）。<br/>
+              • <strong>改进欧拉法（看 2 个坡度）</strong>：先试走一步到 $y_p$ 看看终点坡度 $K_2$，再把起点和终点的坡度<strong>取平均 $\frac{K_1+K_2}{2}$</strong> 重新走一步！<br/>
+              • <strong>四阶龙格-库塔法 RK4（看 4 个坡度）</strong>：在每一步里分别测<strong>起点 $K_1$、中点两次 $K_2, K_3$、终点 $K_4$</strong>，按“$1:2:2:1$”加权平均走一步，精度高到惊人！
             </div>
             <ol class="step-list">
               <li class="step-item"><span class="step-num">1</span>
+                <strong>【先搞懂精确解】$y(x) = \sqrt{1+2x}$ 是怎么一步步算出来的？</strong>
+                <div class="intuition-note">💡 <strong>为什么原方程 $y' = y - \frac{2x}{y}$ 看着吓人？</strong>因为分母上有个 $y$！核心窍门是<strong>两边同时乘以 $2y$</strong>，既消掉了分母，左边又刚好变成 $(y^2)'$！</div>
+                <ul>
+                  <li><strong>① 消分母：</strong>两边同乘 $2y$，得 $2y\cdot y' = 2y^2 - 4x$。</li>
+                  <li><strong>② 换元变简单：</strong>回忆复合求导 $(y^2)' = 2y\cdot y'$！令 $z = y^2$，则 $z' = 2yy'$，方程瞬间变成高数标准一阶线性方程：
+                    $$z' - 2z = -4x$$
+                  </li>
+                  <li><strong>③ 乘积分因子 $\mathrm{e}^{-2x}$ 求解：</strong>两边同乘 $\mathrm{e}^{-2x}$，得 $z'\mathrm{e}^{-2x} - 2z\mathrm{e}^{-2x} = -4x\mathrm{e}^{-2x}$，左边刚好凑成乘积求导：
+                    $$(z\mathrm{e}^{-2x})' = -4x\mathrm{e}^{-2x}$$
+                    两边积分（右边用分部积分 $\int -4x\mathrm{e}^{-2x}\mathrm{d}x = (2x+1)\mathrm{e}^{-2x} + C$）：
+                    $$z\mathrm{e}^{-2x} = (2x+1)\mathrm{e}^{-2x} + C \implies z = 1 + 2x + C\mathrm{e}^{2x}$$
+                  </li>
+                  <li><strong>④ 代初值定常数 $C$：</strong>换回 $y^2 = 1 + 2x + C\mathrm{e}^{2x}$，代入 $x=0,\ y=1$：
+                    $$1^2 = 1 + 0 + C\cdot 1 \implies C = 0 \implies y^2 = 1 + 2x$$
+                    因为起点 $y(0)=1 \gt 0$，开方取正号即得精确解析解：<strong>$y(x) = \sqrt{1 + 2x}$</strong>！（平时做题主要是拿它当“标准答案”来检验数值解法算得准不准。）
+                  </li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">2</span>
                 <strong>① 显式欧拉法（1 阶精度）：</strong>公式 $y_{n+1} = y_n + h\cdot f(x_n, y_n) = y_n + 0.1\left(y_n - \dfrac{2x_n}{y_n}\right)$。
                 <strong>前 3 步手算演示（完全不跳步）：</strong>
                 <ul>
@@ -1813,9 +1833,9 @@
                   </li>
                 </ul>
               </li>
-              <li class="step-item"><span class="step-num">2</span>
+              <li class="step-item"><span class="step-num">3</span>
                 <strong>② 改进欧拉法（2 阶精度，课件 P33 主推的 $K_1, K_2$ 写法）：</strong>
-                $$\begin{cases} K_1 = f(x_n,\ y_n) & \text{（起点坡度）} \\ y_p = y_n + h K_1 & \text{（先按欧拉法探路）} \\ K_2 = f(x_{n+1},\ y_p) & \text{（探路点的新坡度，注意代入 } x_{n+1}\text{！）} \\ y_{n+1} = y_n + \dfrac{h}{2}(K_1 + K_2) & \text{（取两个坡度的平均，重新从 } y_n \text{ 出发！）} \end{cases}$$
+                $$\begin{cases} K_1 = f(x_n,\ y_n) & \text{（起点坡度）} \\ y_p = y_n + h K_1 & \text{（先按欧拉法探路）} \\ K_2 = f(x_{n+1},\ y_p) & \text{（探路点坡度，代入 } x_{n+1}\text{）} \\ y_{n+1} = y_n + \dfrac{h}{2}(K_1 + K_2) & \text{（平均坡度，从 } y_n \text{ 出发）} \end{cases}$$
                 <strong>前 2 步手算演示（$h=0.1$，则 $\frac{h}{2}=0.05$）：</strong>
                 <ul>
                   <li><strong>第 1 步（$0 \to 0.1$）：</strong>
@@ -1831,7 +1851,37 @@
                   </li>
                 </ul>
               </li>
-              <li class="step-item"><span class="step-num">3</span>
+              <li class="step-item"><span class="step-num">4</span>
+                <strong>③ 经典四阶龙格-库塔法 RK4（4 阶精度，最常用高精度公式）：</strong>
+                $$\begin{cases} K_1 = f(x_n,\ y_n) \\ K_2 = f\!\left(x_n + \dfrac{h}{2},\ y_n + \dfrac{h}{2}K_1\right) \\ K_3 = f\!\left(x_n + \dfrac{h}{2},\ y_n + \dfrac{h}{2}K_2\right) \\ K_4 = f(x_n + h,\ y_n + h K_3) \\ y_{n+1} = y_n + \dfrac{h}{6}(K_1 + 2K_2 + 2K_3 + K_4) \end{cases}$$
+                <div class="intuition-note">💡 <strong>怎么一眼记住这 4 个 $K$：</strong><br/>
+                  • $K_1$ 站起点测；<br/>
+                  • $K_2$ 用 $K_1$ 迈<strong>半步</strong>（$+\frac{h}{2}$）测中点；<br/>
+                  • $K_3$ 改用 $K_2$ 再从起点迈<strong>半步</strong>（$+\frac{h}{2}$）再测一次更准的中点；<br/>
+                  • $K_4$ 用 $K_3$ 迈<strong>整步</strong>（$+h$）测终点；<br/>
+                  • 最后加权：<strong>两头各占 1 份，中间两个各占 2 份，共 $1+2+2+1=6$ 份</strong>（所以除以 $6$）！
+                </div>
+                <strong>手把手演示第 1 步（$x_0=0 \to x_1=0.1,\ y_0=1,\ h=0.1,\ \frac{h}{2}=0.05$）：</strong>
+                <ul>
+                  <li><strong>算 $K_1$（起点 $x=0,\ y=1$）：</strong>
+                    $K_1 = f(0,\ 1) = 1 - \dfrac{2\times 0}{1} = \mathbf{1.000000}$；
+                  </li>
+                  <li><strong>算 $K_2$（中点 $x=0+0.05=0.05$，$y=1+0.05\times 1=1.050000$）：</strong>
+                    $K_2 = f(0.05,\ 1.05) = 1.05 - \dfrac{2\times 0.05}{1.05} = 1.05 - 0.095238 = \mathbf{0.954762}$；
+                  </li>
+                  <li><strong>算 $K_3$（中点 $x=0.05$，$y=1+0.05\times 0.954762=1.047738$）：</strong>
+                    $K_3 = f(0.05,\ 1.047738) = 1.047738 - \dfrac{2\times 0.05}{1.047738} = 1.047738 - 0.095444 = \mathbf{0.952294}$；
+                  </li>
+                  <li><strong>算 $K_4$（终点 $x=0+0.1=0.1$，$y=1+0.1\times 0.952294=1.095229$）：</strong>
+                    $K_4 = f(0.1,\ 1.095229) = 1.095229 - \dfrac{2\times 0.1}{1.095229} = 1.095229 - 0.182610 = \mathbf{0.912619}$；
+                  </li>
+                  <li><strong>加权汇总得 $y_1$：</strong>
+                    $$\begin{aligned} y_1 &= 1 + \frac{0.1}{6}\bigl(1.000000 + 2\times 0.954762 + 2\times 0.952294 + 0.912619\bigr) \\ &= 1 + \frac{0.1}{6}\times 5.726731 = \mathbf{1.095446} \end{aligned}$$
+                    对比精确解 $\sqrt{1.2} = 1.095445$，误差仅有 $4.17\times 10^{-7}$，一步就准到小数点后 5 位！
+                  </li>
+                </ul>
+              </li>
+              <li class="step-item"><span class="step-num">5</span>
                 <strong>完整 $[0,1]$ 数值解与精确解 $y=\sqrt{1+2x}$ 对比表（$h = 0.1$）：</strong>
                 <div class="table-wrap">
                   <table>
@@ -1849,9 +1899,10 @@
             <div class="memory-card">
               <div class="memory-card-title">🃏 考前记忆卡片</div>
               <ul>
+                <li><strong>精确解技巧</strong>：$y'=y-\frac{2x}{y}$ 两边乘 $2y$，令 $z=y^2$ 化为线性方程 $z'-2z=-4x$，解得 $y=\sqrt{1+2x}$。</li>
                 <li><strong>欧拉法（1 阶）</strong>：$y_{n+1} = y_n + h f(x_n, y_n)$（看当前坡度直走一步）。</li>
-                <li><strong>改进欧拉 / Heun 法（2 阶）</strong>：算 $K_1 = f(x_n, y_n)$ $\to$ 探路 $y_p = y_n + hK_1$ $\to$ 算 $K_2 = f(\mathbf{x_{n+1}}, y_p)$ $\to$ $y_{n+1} = \mathbf{y_n} + \frac{h}{2}(K_1+K_2)$！</li>
-                <li><strong>两大易错点</strong>：① 算 $K_2$ 时别忘了把 $x$ 换成<strong>下一步的 $x_{n+1}$</strong>；② 最后一步前面加的是<strong>原来的 $y_n$</strong>，不是 $y_p$！</li>
+                <li><strong>改进欧拉 / Heun 法（2 阶）</strong>：$K_1 = f(x_n, y_n)$ $\to$ $y_p = y_n + hK_1$ $\to$ $K_2 = f(\mathbf{x_{n+1}}, y_p)$ $\to$ $y_{n+1} = \mathbf{y_n} + \frac{h}{2}(K_1+K_2)$。</li>
+                <li><strong>经典 RK4（4 阶）</strong>：起点 $K_1$ $\to$ 半步 $K_2$ $\to$ 半步 $K_3$ $\to$ 整步 $K_4$ $\to$ $y_{n+1}=y_n+\frac{h}{6}(K_1+2K_2+2K_3+K_4)$（权重 $1:2:2:1$！）。</li>
               </ul>
             </div>
           </div>
